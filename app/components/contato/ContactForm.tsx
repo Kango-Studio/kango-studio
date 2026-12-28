@@ -56,7 +56,7 @@ export default function ContactForm() {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
       viewport={{ once: true }}
-      className="bg-[#2A2633] rounded-xl p-8"
+      className="bg-surface ring-1 ring-white/10 rounded-xl p-8"
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
         <div>
@@ -68,7 +68,7 @@ export default function ContactForm() {
             type="text"
             id="name"
             placeholder="Digite seu nome completo"
-            className="w-full px-4 py-3 bg-[#1C1822] rounded-lg border border-[#F56A84]/20 focus:border-[#F56A84] focus:ring-1 focus:ring-[#F56A84] outline-none transition-colors duration-300"
+            className="w-full px-4 py-3 bg-background rounded-lg border border-[#F56A84]/20 focus:border-[#F56A84] focus:ring-1 focus:ring-[#F56A84] outline-none transition-colors duration-300"
           />
           {errors.name && (
             <p className="mt-1 text-sm text-[#F56A84]">{errors.name.message}</p>
@@ -84,7 +84,7 @@ export default function ContactForm() {
             type="email"
             id="email"
             placeholder="exemplo@seuemail.com"
-            className="w-full px-4 py-3 bg-[#1C1822] rounded-lg border border-[#F56A84]/20 focus:border-[#F56A84] focus:ring-1 focus:ring-[#F56A84] outline-none transition-colors duration-300"
+            className="w-full px-4 py-3 bg-background rounded-lg border border-[#F56A84]/20 focus:border-[#F56A84] focus:ring-1 focus:ring-[#F56A84] outline-none transition-colors duration-300"
           />
           {errors.email && (
             <p className="mt-1 text-sm text-[#F56A84]">{errors.email.message}</p>
@@ -100,7 +100,7 @@ export default function ContactForm() {
             id="message"
             rows={6}
             placeholder="Conte um pouco sobre o que você precisa..."
-            className="w-full px-4 py-3 bg-[#1C1822] rounded-lg border border-[#F56A84]/20 focus:border-[#F56A84] focus:ring-1 focus:ring-[#F56A84] outline-none transition-colors duration-300 resize-none"
+            className="w-full px-4 py-3 bg-background rounded-lg border border-[#F56A84]/20 focus:border-[#F56A84] focus:ring-1 focus:ring-[#F56A84] outline-none transition-colors duration-300 resize-none"
           ></textarea>
           {errors.message && (
             <p className="mt-1 text-sm text-[#F56A84]">{errors.message.message}</p>

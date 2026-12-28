@@ -1,5 +1,6 @@
 "use client";
 
+import { whatsappUrl } from "@/app/lib/whatsapp";
 import { motion } from "framer-motion";
 import {
   FaCheckCircle,
@@ -26,7 +27,7 @@ export default function ComparisonSection() {
   ];
 
   return (
-    <section className="w-full bg-background py-20 px-4">
+    <section className="w-full py-20 px-4">
       <div className="max-w-7xl mx-auto text-center mb-12">
         <motion.h2
           initial={{ opacity: 0, y: 10 }}
@@ -48,14 +49,14 @@ export default function ComparisonSection() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
           whileHover={{ scale: 1.05 }}
-          className="w-full md:w-1/2 bg-white border border-red-500 rounded-xl p-6 shadow-2xl hover:shadow-red-500/30 transition-all duration-300"
+          className="w-full md:w-1/2 bg-surface border border-white/10 rounded-xl p-6 shadow-2xl hover:shadow-red-500/30 transition-all duration-300"
         >
-          <h3 className="text-xl font-semibold text-zinc-600 mb-4 font-satoshi text-center">
+          <h3 className="text-xl font-semibold text-zinc-300 mb-4 font-satoshi text-center">
             Site sem assinatura KANGO
           </h3>
           <ul className="space-y-3 text-left">
             {itemsWrong.map((item, idx) => (
-              <li key={idx} className="flex items-center gap-2 font-light text-zinc-600 font-poppins">
+              <li key={idx} className="flex items-center gap-2 font-light text-zinc-300 font-poppins">
                 <FaTimesCircle className="text-red-500" />
                 {item}
               </li>
@@ -70,7 +71,7 @@ export default function ComparisonSection() {
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
           whileHover={{ scale: 1.05 }}
-          className="w-full md:w-1/2 bg-white border border-primary rounded-xl p-6 shadow-2xl hover:shadow-primary/30 transition-all duration-300 relative overflow-hidden"
+          className="w-full md:w-1/2 bg-surface border border-primary rounded-xl p-6 shadow-2xl hover:shadow-primary/30 transition-all duration-300 relative overflow-hidden"
         >
           {/* Badge “Assinado KANGO” */}
           <div className="absolute bottom-2 right-1 font-poppins bg-primary text-white text-xs px-3 py-1 rounded-full flex items-center gap-1 shadow-md">
@@ -83,7 +84,7 @@ export default function ComparisonSection() {
           </h3>
           <ul className="space-y-3 text-left">
             {itemsRight.map((item, idx) => (
-              <li key={idx} className="flex items-center gap-2 font-poppins font-light text-zinc-700">
+              <li key={idx} className="flex items-center gap-2 font-poppins font-light text-zinc-200">
                 <FaCheckCircle className="text-green-500" />
                 {item}
               </li>
@@ -92,7 +93,7 @@ export default function ComparisonSection() {
         </motion.div>
       </div>
       <div className="flex justify-center my-12">
-        <Button href="https://wa.me/5551999381964">Assinatura KANGO</Button>
+        <Button href={whatsappUrl("um site")}>Pedir orçamento para meu site</Button>
       </div>
     </section>
   );

@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://kangostudio.vercel.app
+Host: https://kangostudio.com
 
 # Sitemaps
-Sitemap: https://kangostudio.vercel.app/sitemap.xml
+Sitemap: https://kangostudio.com/sitemap.xml

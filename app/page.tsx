@@ -1,3 +1,4 @@
+import { pageMetadata, organization } from "@/app/lib/seo";
 import ComparisonSection from "./components/ComparisonSection";
 import ExpertiseKango from "./components/ExpertiseKango";
 import Hero from "./components/Hero";
@@ -5,20 +6,25 @@ import OurDifferentials from "./components/OurDifferentials";
 import ServicesSection from "./components/ServicesSection";
 import TeamSection from "./components/TeamSection";
 import TechCarousel from "./components/TechCarousel";
-import TestimonialsSection from "./components/TestimonialsSection";
 import TestimonialSlider from "./components/TestimonialsSlider";
 import ScrollToTop from "./components/ui/ScrollToTop";
+
+export const metadata = pageMetadata(
+  "/",
+  "Sites, sistemas e aplicativos sob medida",
+  "A Kango Studio desenvolve sites, landing pages, lojas virtuais, sistemas e aplicativos sob medida. Peça um orçamento pelo WhatsApp.",
+);
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
       <Hero />
       <ServicesSection />
       <TechCarousel />
       <OurDifferentials />
       <TeamSection />
       <ComparisonSection />
-      {/* <TestimonialsSection /> */}
       <TestimonialSlider />
       <ExpertiseKango />
       <ScrollToTop />

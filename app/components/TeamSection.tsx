@@ -1,5 +1,6 @@
 "use client";
 
+import { whatsappUrl } from "@/app/lib/whatsapp";
 import { motion } from "framer-motion";
 import {
   FaGithub,
@@ -35,7 +36,7 @@ const team: Member[] = [
       github: "https://github.com/mateusp23",
       linkedin: "https://linkedin.com/in/mateus23",
       instagram: "https://instagram.com/mateuspaulart",
-      whatsapp: "https://wa.me/5551999381964",
+      whatsapp: whatsappUrl(),
     },
   },
   {
@@ -47,14 +48,14 @@ const team: Member[] = [
     socials: {
       linkedin: "https://www.linkedin.com/in/talia-camargo/",
       instagram: "https://instagram.com/taliacamarrgo",
-      whatsapp: "https://wa.me/555198455356",
+      whatsapp: whatsappUrl(),
     },
   },
 ];
 
 export default function TeamSection() {
   return (
-    <section className="w-full bg-background py-20 px-4">
+    <section className="w-full py-20 px-4">
       <div className="max-w-7xl w-full mx-auto text-center">
         <motion.h2
           initial={{ opacity: 0, y: 10 }}
@@ -74,7 +75,7 @@ export default function TeamSection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1, duration: 0.6 }}
               viewport={{ once: true }}
-              className="bg-black border border-text-dark hover:border-primary hover:border hover:scale-[1.02] rounded-xl hover:shadow-2xl p-6 w-[400px] flex flex-col items-center text-center group transition-all duration-300"
+              className="bg-surface border border-white/10 hover:border-primary hover:border hover:scale-[1.02] rounded-xl hover:shadow-2xl p-6 w-[400px] flex flex-col items-center text-center group transition-all duration-300"
             >
               <img
                 src={member.image}
@@ -123,6 +124,7 @@ export default function TeamSection() {
                 {member.socials.whatsapp && (
                   <a
                     href={member.socials.whatsapp}
+                    aria-label="Falar com a Kango pelo WhatsApp"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-light hover:text-primary transition"

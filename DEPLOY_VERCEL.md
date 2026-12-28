@@ -12,7 +12,7 @@
 - Configuração específica para Next.js
 - Timeout de 10s para função de contato
 - Headers de segurança
-- Rewrites para sitemap
+- Sitemap estático gerado no build
 
 ### 3. Otimizações de Imagem
 - Substituição de `<img>` por `<Image>` do Next.js
@@ -31,7 +31,6 @@ Configure as seguintes variáveis no painel da Vercel:
 ```
 EMAIL_USER=seu-email@gmail.com
 EMAIL_PASS=sua-senha-de-app-gmail
-NEXT_PUBLIC_SITE_URL=https://kangostudio.vercel.app
 ```
 
 ## Como Fazer o Deploy

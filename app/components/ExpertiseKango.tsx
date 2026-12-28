@@ -30,9 +30,7 @@ const items = [
 
 export default function ExpertiseKango() {
   return (
-    <section className="relative py-24 px-6 text-light bg-background overflow-hidden">
-      {/* Spotlight */}
-      <div className="absolute top-0 left-1/2 w-[600px] h-[650px] -translate-x-1/2 -translate-y-1/2 bg-primary blur-[880px] opacity-10 pointer-events-none" />
+    <section className="relative py-24 px-6 text-light overflow-hidden">
 
       <div className="max-w-7xl mx-auto text-center z-10 relative">
         <motion.h2
@@ -65,7 +63,7 @@ export default function ExpertiseKango() {
                 tiltMaxAngleY={10}
                 className="rounded-xl"
               >
-                <div className="bg-white text-background border border-border rounded-xl p-6 shadow-lg hover:border-primary transition-all duration-300">
+                <div className="bg-surface border border-white/10 rounded-xl p-6 shadow-lg hover:border-primary transition-all duration-300">
                   <motion.div
                     initial={{ scale: 0, opacity: 0 }}
                     whileInView={{ scale: 1, opacity: 1 }}
@@ -79,7 +77,7 @@ export default function ExpertiseKango() {
                   <h3 className="text-lg font-poppins font-semibold mb-2">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-background/70 font-satoshi">
+                  <p className="text-sm text-white/75 font-satoshi">
                     {item.desc}
                   </p>
                 </div>

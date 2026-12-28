@@ -32,7 +32,8 @@
   --font-poppins: "Poppins", sans-serif;
   --font-satoshi: "Satoshi", sans-serif;
 
-  --color-background: #1C1822;
+  --color-background: #09091a;
+  --color-surface: #1b192eee;
   --color-primary: #F56A84;
   --color-text-light: #F7F8FA;
   --color-text-dark: #1C1822;
@@ -48,4 +49,38 @@ html {
 html,
 body {
   overflow-x: hidden;
+}
+
+/* O fundo permanece contínuo entre as seções, inclusive no celular. */
+body {
+  isolation: isolate;
+  --orbit-width: max(110%, 84rem);
+  --orbit-light:
+    radial-gradient(ellipse 42% 53% at 0% 73%, #9d275952, transparent),
+    radial-gradient(ellipse 44% 50% at 100% 30%, #563baf63, transparent),
+    radial-gradient(ellipse at center, #211832, var(--color-background) 72%);
+}
+
+body::before,
+.orbit-hero::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/orbits.svg") center / var(--orbit-width) auto no-repeat, var(--orbit-light);
+}
+
+body::before {
+  opacity: .58;
+  mask-image: linear-gradient(to right, black, #0005 32% 68%, black);
+}
+
+.orbit-hero::before {
+  position: absolute;
+  mask-image: linear-gradient(black 78%, transparent);
+}
+
+.orbit-hero-inner::before {
+  --orbit-width: max(120%, 102rem);
 }

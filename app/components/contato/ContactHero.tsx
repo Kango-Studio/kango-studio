@@ -1,14 +1,10 @@
 "use client";
+import { whatsappUrl } from "@/app/lib/whatsapp";
 import { motion } from "framer-motion";
 
 export default function ContactHero() {
   return (
-    <section className="relative min-h-[75vh] flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#1C1822]/50 to-[#1C1822] z-10"></div>
-      <div
-        className="absolute inset-0 bg-[url('https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=1920')] bg-cover bg-center opacity-20"
-        style={{ filter: "blur(2px)" }}
-      ></div>
+    <section className="orbit-hero orbit-hero-inner relative isolate pt-24 pb-16 min-h-svh md:min-h-[75vh] flex items-center justify-center overflow-hidden">
 
       <div className="container mx-auto px-4 md:px-8 relative z-20">
         <div className="max-w-4xl mx-auto text-center">
@@ -35,7 +31,7 @@ export default function ContactHero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-lg md:text-xl font-satoshi text-[#888888] mb-10"
+            className="text-lg md:text-xl font-satoshi text-[#d6d3e3] mb-10"
           >
             Seja por WhatsApp ou e-mail, estamos prontos para ouvir suas
             ideias e ajudar sua marca a crescer.
@@ -47,7 +43,7 @@ export default function ContactHero() {
             transition={{ duration: 0.8, delay: 0.6 }}
           >
             <a
-              href="https://wa.me/5551999381964"
+              href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
               className="py-4 px-8 font-poppins bg-[#F56A84] hover:bg-[#F56A84]/90 text-white rounded-lg font-medium transition-colors duration-300 inline-flex items-center"
@@ -60,8 +56,6 @@ export default function ContactHero() {
           </motion.div>
         </div>
       </div>
-
-      <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#1C1822] to-transparent z-10"></div>
     </section>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { whatsappUrl } from "@/app/lib/whatsapp";
 import { motion } from "framer-motion";
 import { MessageCircle, Mail, MapPin } from "lucide-react";
 
@@ -6,9 +7,9 @@ const contactInfo = [
   {
     icon: <MessageCircle className="w-6 h-6" />,
     title: "WhatsApp",
-    description: "Resposta rápida via mensagem",
+    description: "(51) 99938-1964",
     action: "Abrir conversa",
-    link: "https://wa.me/5551999381964"
+    link: whatsappUrl()
   },
   {
     icon: <Mail className="w-6 h-6" />,
@@ -64,7 +65,7 @@ export default function ContactInfo() {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
-        className="bg-[#2A2633] rounded-xl p-8"
+        className="bg-surface ring-1 ring-white/10 rounded-xl p-8"
       >
         <h2 className="text-2xl font-poppins font-bold mb-6">Informações de contato</h2>
         <div className="space-y-6">
@@ -105,7 +106,7 @@ export default function ContactInfo() {
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6, delay: 0.2 }}
         viewport={{ once: true }}
-        className="bg-[#2A2633] rounded-xl p-8"
+        className="bg-surface ring-1 ring-white/10 rounded-xl p-8"
       >
         <h2 className="text-2xl font-bold font-poppins mb-6">Redes sociais</h2>
         <div className="flex space-x-4">
@@ -119,7 +120,7 @@ export default function ContactInfo() {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3, delay: index * 0.1 }}
               viewport={{ once: true }}
-              className="w-12 h-12 bg-[#1C1822] rounded-full flex items-center justify-center text-[#888888] hover:text-[#F56A84] transition-colors duration-300"
+              className="w-12 h-12 bg-background rounded-full flex items-center justify-center text-[#888888] hover:text-[#F56A84] transition-colors duration-300"
             >
               {social.icon}
             </motion.a>

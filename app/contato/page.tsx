@@ -1,6 +1,13 @@
+import { pageMetadata } from "@/app/lib/seo";
 import ContactForm from "../components/contato/ContactForm";
 import ContactHero from "../components/contato/ContactHero";
 import ContactInfo from "../components/contato/ContactInfo";
+
+export const metadata = pageMetadata(
+  "/contato",
+  "Contato e orçamento de software",
+  "Fale com a Kango Studio pelo WhatsApp (51) 99938-1964 ou envie seu projeto pelo formulário. Solicite um orçamento para site, sistema ou aplicativo.",
+);
 
 export default function Contato() {
   return (

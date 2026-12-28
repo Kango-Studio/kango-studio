@@ -1,5 +1,6 @@
 "use client";
 
+import { whatsappUrl } from "@/app/lib/whatsapp";
 import { motion } from "framer-motion";
 import {
   FaGithub,
@@ -22,7 +23,7 @@ const team = [
       github: "https://github.com/mateusp23",
       linkedin: "https://linkedin.com/in/mateus23",
       instagram: "https://instagram.com/mateuspaulart",
-      whatsapp: "https://wa.me/5551999381964",
+      whatsapp: whatsappUrl(),
     },
   },
   {
@@ -34,16 +35,14 @@ const team = [
     socials: {
       linkedin: "https://www.linkedin.com/in/talia-camargo/",
       instagram: "https://instagram.com/taliacamarrgo",
-      whatsapp: "https://wa.me/555198455356",
+      whatsapp: whatsappUrl(),
     },
   },
 ];
 
 export default function TeamManifestoSection() {
   return (
-    <section className="relative w-full bg-[#1C1822] py-24 px-6 text-white">
-      {/* Spotlight decorativo */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[350px] bg-primary blur-[200px] opacity-20 pointer-events-none z-0" />
+    <section className="relative w-full py-24 px-6 text-white">
 
       <div className="relative z-10 max-w-6xl w-full mx-auto text-center">
         <span className="inline-block font-poppins py-1.5 px-4 bg-[#F56A84]/20 text-[#F56A84] rounded-full text-sm font-medium mb-6">
@@ -81,7 +80,7 @@ export default function TeamManifestoSection() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1, duration: 0.6 }}
               viewport={{ once: true }}
-              className="bg-[#2A2530] border border-primary/20 hover:border-primary rounded-xl shadow-md p-6 flex flex-col items-center text-center group hover:shadow-xl transition-all duration-300"
+              className="bg-surface border border-primary/20 hover:border-primary rounded-xl shadow-md p-6 flex flex-col items-center text-center group hover:shadow-xl transition-all duration-300"
             >
               <img
                 src={member.image}
@@ -132,6 +131,7 @@ export default function TeamManifestoSection() {
                 {member.socials.whatsapp && (
                   <a
                     href={member.socials.whatsapp}
+                    aria-label="Falar com a Kango pelo WhatsApp"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-primary hover:brightness-125 transition"

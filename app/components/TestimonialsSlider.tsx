@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import WhatsAppLink from "./ui/WhatsAppLink";
 import Image from "next/image";
 import { StaticImageData } from "next/image";
 
@@ -117,7 +118,7 @@ export default function TestimonialSlider() {
   };
 
   return (
-    <section className="py-24 bg-[#1C1822]">
+    <section className="py-24">
       <div className="w-full px-4 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -136,7 +137,7 @@ export default function TestimonialSlider() {
         </motion.div>
 
         <div className="relative max-w-4xl mx-auto">
-          <div className="overflow-hidden rounded-2xl bg-[#2A2633] p-6 md:p-10">
+          <div className="overflow-hidden rounded-2xl bg-surface ring-1 ring-white/10 p-6 md:p-10">
             {testimonials.map((testimonial, index) => (
               <motion.div
                 key={testimonial.id}
@@ -229,6 +230,9 @@ export default function TestimonialSlider() {
               </svg>
             </button>
           </div>
+        </div>
+        <div className="mt-10 text-center">
+          <WhatsAppLink>Conversar sobre meu projeto</WhatsAppLink>
         </div>
       </div>
     </section>

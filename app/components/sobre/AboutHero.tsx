@@ -3,12 +3,7 @@ import { motion } from "framer-motion";
 
 export default function AboutHero() {
   return (
-    <section className="relative w-full h-[80vh] flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#1C1822]/50 to-[#1C1822] z-10"></div>
-      <div
-        className="absolute inset-0 bg-[url('https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=1920')] bg-cover bg-center opacity-20"
-        style={{ filter: "blur(2px)" }}
-      ></div>
+    <section className="orbit-hero orbit-hero-inner relative isolate pt-24 pb-16 w-full min-h-svh md:min-h-[80vh] flex items-center justify-center overflow-hidden">
 
       <div className="w-full px-6 md:px-8 relative z-20">
         <div className="max-w-4xl mx-auto text-center">
@@ -35,7 +30,7 @@ export default function AboutHero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-base md:text-lg lg:text-xl font-satoshi text-[#888888] mb-12 px-4 md:px-0"
+            className="text-base md:text-lg lg:text-xl font-satoshi text-[#d6d3e3] mb-12 px-4 md:px-0"
           >
             Somos uma dupla movida por propósito, performance e design. Criamos
             experiências digitais que unem tecnologia, criatividade e resultado.
@@ -58,8 +53,6 @@ export default function AboutHero() {
           </motion.div>
         </div>
       </div>
-
-      <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#1C1822] to-transparent z-10"></div>
     </section>
   );
 }

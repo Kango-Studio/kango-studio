@@ -1,4 +1,6 @@
 "use client";
+import { whatsappUrl } from "@/app/lib/whatsapp";
+import WhatsAppLink from "../ui/WhatsAppLink";
 import { motion } from "framer-motion";
 
 const plans = [
@@ -46,7 +48,7 @@ const plans = [
 
 export default function ServicesPricing() {
   return (
-    <section className="py-24 bg-[#1E1A25]">
+    <section className="py-24">
       <div className="container mx-auto px-4 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -59,7 +61,7 @@ export default function ServicesPricing() {
             INVESTIMENTO
           </span>
           <h2 className="text-3xl md:text-4xl font-poppins font-bold mb-4">
-            Planos e <span className="text-[#F56A84]">valores</span>
+            Sites e lojas virtuais • <span className="text-[#F56A84]">preços</span>
           </h2>
           <p className="text-[#888888] font-satoshi max-w-2xl mx-auto">
             Escolha o plano ideal para seu projeto. Todos incluem design exclusivo e código otimizado.
@@ -84,7 +86,7 @@ export default function ServicesPricing() {
                 </div>
               )}
 
-              <div className={`bg-[#2A2633] rounded-xl p-8 h-full flex flex-col ${plan.highlight
+              <div className={`bg-surface ring-1 ring-white/10 rounded-xl p-8 h-full flex flex-col ${plan.highlight
                   ? "border-2 border-[#F56A84] shadow-xl shadow-[#F56A84]/10"
                   : ""
                 }`}>
@@ -111,17 +113,22 @@ export default function ServicesPricing() {
                 </div>
 
                 <a
-                  href="https://wa.me/5551999381964"
+                  href={whatsappUrl(`o plano ${plan.name}`)}
                   className={`w-full py-4 font-satoshi px-6 rounded-lg font-medium text-center transition-colors duration-300 ${plan.highlight
                       ? "bg-[#F56A84] text-white hover:bg-[#F56A84]/90"
                       : "bg-[#F56A84]/10 text-[#F56A84] hover:bg-[#F56A84]/20"
                     }`}
                 >
-                  Escolher plano
+                  Orçar pelo WhatsApp
                 </a>
               </div>
             </motion.div>
           ))}
+        </div>
+        <div className="mt-12 text-center">
+          <h3 className="mb-3 text-2xl font-bold">Precisa de um sistema ou aplicativo?</h3>
+          <p className="mb-6 text-[#d6d3e3]">O orçamento depende das funcionalidades e integrações do projeto.</p>
+          <WhatsAppLink project="um sistema ou aplicativo">Conversar sobre meu projeto</WhatsAppLink>
         </div>
       </div>
     </section>

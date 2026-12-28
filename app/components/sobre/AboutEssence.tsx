@@ -32,7 +32,7 @@ const essenceItems = [
 
 export default function AboutEssence() {
   return (
-    <section id="essencia" className="py-24 bg-[#1E1A25]">
+    <section id="essencia" className="py-24">
       <div className="w-full px-4 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -66,7 +66,7 @@ export default function AboutEssence() {
                 delay: index * 0.1
               }}
               viewport={{ once: true, amount: 0.5 }}
-              className="bg-[#2A2633] rounded-xl p-6 text-center cursor-default"
+              className="bg-surface ring-1 ring-white/10 rounded-xl p-6 text-center cursor-default"
             >
               <div className="w-16 h-16 bg-[#F56A84]/10 rounded-full flex items-center justify-center mx-auto mb-6">
                 <span className="text-3xl">{item.icon}</span>

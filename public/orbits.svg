@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-720 -480 1440 960">
+  <defs>
+    <linearGradient id="orbit" x2="100%" y2="40%">
+      <stop stop-color="#ff789f" />
+      <stop offset=".28" stop-color="#ec91bf" stop-opacity=".14" />
+      <stop offset=".68" stop-color="#9681ff" stop-opacity=".2" />
+      <stop offset="1" stop-color="#ad96ff" />
+    </linearGradient>
+    <radialGradient id="flare" color="#ff6398">
+      <stop stop-color="white" />
+      <stop offset=".1" stop-color="currentColor" stop-opacity=".9" />
+      <stop offset=".35" stop-color="currentColor" stop-opacity=".25" />
+      <stop offset="1" stop-color="currentColor" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="violetFlare" href="#flare" color="#a28aff" />
+    <g id="star">
+      <circle r="40" />
+      <path fill="white" d="M-17 0Q0 -1 -0.5 -19Q1 -1 17 0Q1 1 0 19Q-1 1 -17 0" />
+      <circle r="2.5" fill="white" />
+    </g>
+  </defs>
+  <g transform="rotate(-16)" fill="none" stroke="url(#orbit)">
+    <ellipse rx="510" ry="264" opacity="0.65" />
+    <ellipse rx="617.1" ry="319.44" opacity="0.53" />
+    <ellipse rx="744.6" ry="385.44" opacity="0.41" />
+    <ellipse rx="897.6" ry="464.64" opacity="0.29" />
+    <ellipse rx="1071" ry="554.4" opacity="0.17" />
+  </g>
+  <g fill="url(#flare)">
+    <use href="#star" x="-490" y="141" />
+    <use href="#star" transform="translate(-88 -253) scale(.52)" />
+    <use href="#star" transform="translate(-365 365) scale(.36)" />
+  </g>
+  <g fill="url(#violetFlare)">
+    <use href="#star" transform="translate(490 -141) scale(.78)" />
+    <use href="#star" transform="translate(88 253) scale(.44)" />
+    <use href="#star" transform="translate(589 -285) scale(.35)" />
+  </g>
+</svg>

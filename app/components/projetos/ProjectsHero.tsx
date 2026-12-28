@@ -1,4 +1,5 @@
 "use client";
+import { whatsappUrl } from "@/app/lib/whatsapp";
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 
@@ -25,12 +26,7 @@ export default function ProjectsHero() {
   }, []);
 
   return (
-    <section className="relative w-full h-[80vh] flex items-center justify-center overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-b from-[#1C1822]/50 to-[#1C1822] z-10"></div>
-      <div
-        className="absolute inset-0 bg-[url('https://images.pexels.com/photos/3182773/pexels-photo-3182773.jpeg?auto=compress&cs=tinysrgb&w=1920')] bg-cover bg-center opacity-20"
-        style={{ filter: "blur(2px)" }}
-      ></div>
+    <section className="orbit-hero orbit-hero-inner relative isolate pt-24 pb-16 w-full min-h-svh md:min-h-[80vh] flex items-center justify-center overflow-hidden">
 
       <div className="container mx-auto px-4 md:px-8 relative z-20 text-center">
         <motion.div
@@ -59,10 +55,9 @@ export default function ProjectsHero() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-lg md:text-xl font-satoshi text-[#888888] max-w-2xl mx-auto mb-10"
+          className="text-lg md:text-xl font-satoshi text-[#d6d3e3] max-w-2xl mx-auto mb-10"
         >
-          Cada projeto é uma nova oportunidade para criarmos sites que impactam,
-          convertam e representem sua marca com excelência.
+          Estamos preparando nosso portfólio. Conte o que você precisa e peça exemplos de projetos pelo WhatsApp.
         </motion.p>
 
         <motion.div
@@ -71,18 +66,16 @@ export default function ProjectsHero() {
           transition={{ duration: 0.8, delay: 0.6 }}
         >
           <a
-            href="#projetos"
+            href={whatsappUrl()}
             className="py-4 px-8 font-poppins bg-[#F56A84] hover:bg-[#F56A84]/90 text-white rounded-lg font-medium transition-colors duration-300 inline-flex items-center"
           >
-            Ver projetos
+            Falar sobre meu projeto
             <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
             </svg>
           </a>
         </motion.div>
       </div>
-
-      <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#1C1822] to-transparent z-10"></div>
     </section>
   );
 }

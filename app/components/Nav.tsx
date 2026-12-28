@@ -1,5 +1,6 @@
 "use client";
 
+import { whatsappUrl } from "@/app/lib/whatsapp";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
@@ -36,10 +37,10 @@ export default function Nav() {
 
         {/* Botão Desktop */}
         <Link
-          href="https://wa.me/5551999381964"
+          href={whatsappUrl()}
           className="hidden md:block bg-primary text-white px-4 py-2 rounded-xl text-sm font-poppins font-medium hover:brightness-110 transition"
         >
-          Fale conosco
+          Falar no WhatsApp
         </Link>
 
         {/* Botão Hambúrguer */}
@@ -88,11 +89,11 @@ export default function Nav() {
               ))}
               <li>
                 <Link
-                  href="https://wa.me/5551999381964"
+                  href={whatsappUrl()}
                   onClick={() => setIsOpen(false)}
                   className="block bg-primary text-white text-center px-4 py-2 rounded-xl font-medium"
                 >
-                  Fale conosco
+                  Falar no WhatsApp
                 </Link>
               </li>
             </ul>
@@ -100,7 +101,7 @@ export default function Nav() {
             {/* Rodapé com ícones sociais */}
             <div className="absolute bottom-6 left-6 flex gap-6">
               <Link
-                href="https://wa.me/5551999381964"
+                href={whatsappUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"

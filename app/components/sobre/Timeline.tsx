@@ -26,7 +26,7 @@ const timelineEvents = [
 
 export default function Timeline() {
   return (
-    <section className="py-24 bg-[#1C1822]">
+    <section className="py-24">
       <div className="w-full px-4 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -62,7 +62,7 @@ export default function Timeline() {
               >
                 <div className={`w-full md:w-5/12 ${index % 2 === 0 ? "md:pr-8" : "md:pl-8 md:ml-auto"
                   }`}>
-                  <div className="bg-[#2A2633] rounded-xl p-6">
+                  <div className="bg-surface ring-1 ring-white/10 rounded-xl p-6">
                     <span className="inline-block font-poppins py-1 px-3 bg-[#F56A84]/10 text-[#F56A84] rounded-full text-sm font-medium mb-4">
                       {event.year}
                     </span>

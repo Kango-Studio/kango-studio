@@ -1,22 +1,13 @@
 "use client";
 
+import { whatsappUrl } from "@/app/lib/whatsapp";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { FaGithub, FaInstagram, FaLinkedin, FaWhatsapp } from "react-icons/fa6";
 
 export default function Footer() {
   return (
-    // <footer className="bg-background border-t border-border text-light relative">
-    <footer className="bg-gradient-to-tr from-primary via-[#1C1822] to-background text-light relative">
-
-      {/* Gradiente no topo */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ duration: 0.8 }}
-        className="w-full"
-      />
-
+    <footer className="relative border-t border-white/10 bg-background/40 text-light">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -31,7 +22,7 @@ export default function Footer() {
             <span className="font-bold font-poppins text-primary">GO</span>
           </Link>
           <p className="text-sm text-text-gray mt-4 font-satoshi font-medium leading-relaxed max-w-sm">
-            Sites com código puro, design estratégico e foco em conversão. Do layout ao funil, tudo pensado para entregar resultado.
+            Desenvolvimento de sites, lojas virtuais, sistemas e aplicativos sob medida.
           </p>
         </div>
 
@@ -66,14 +57,14 @@ export default function Footer() {
           <span className="text-light font-semibold mb-2 font-poppins uppercase tracking-wide">
             Fale com a gente
           </span>
-          <div className="flex gap-4 text-xl">
+          <div className="flex flex-wrap items-center gap-4 text-xl">
             <a
-              href="https://wa.me/5551999381964"
+              href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-primary transition"
+              className="inline-flex items-center gap-2 text-base hover:text-primary transition"
             >
-              <FaWhatsapp />
+              <FaWhatsapp aria-hidden="true" /> (51) 99938-1964
             </a>
             <a
               href="https://instagram.com/kangostudiio"
@@ -110,7 +101,7 @@ export default function Footer() {
         whileInView={{ opacity: 1 }}
         transition={{ delay: 0.3, duration: 0.8 }}
         viewport={{ once: true }}
-        className="border-t border-border py-6 text-center font-satoshi font-medium text-sm text-text-gray"
+        className="border-t border-white/10 py-6 text-center font-satoshi font-medium text-sm text-text-gray"
       >
         © {new Date().getFullYear()} KANGO Studio. Feito com ♥ em React, por devs de verdade.
       </motion.div>

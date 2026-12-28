@@ -1,5 +1,6 @@
 "use client";
 
+import { whatsappUrl } from "@/app/lib/whatsapp";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -19,7 +20,7 @@ const items = [
     title: "Código Profissional",
     icon: <FaCode className="text-primary text-xl" />,
     description:
-      "Nada de plataformas engessadas ou templates prontos. Criamos sites únicos com React, Next.js, Tailwind e TypeScript.",
+      "Nada de plataformas engessadas ou templates prontos. Desenvolvemos sites, sistemas e apps para a rotina de cada negócio.",
   },
   {
     title: "Design Premium",
@@ -57,8 +58,7 @@ export default function OurDifferentials() {
   const [selected, setSelected] = useState(0);
 
   return (
-    <section className="w-full bg-background py-20 relative overflow-hidden">
-      <div className="absolute -top-10 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-primary blur-[380px] opacity-[0.06] pointer-events-none z-0" />
+    <section className="w-full py-20 relative overflow-hidden">
 
       <div className="relative max-w-7xl w-full mx-auto px-4 grid md:grid-cols-2 gap-12 items-center z-10">
         {/* Left: Texto */}
@@ -151,11 +151,11 @@ export default function OurDifferentials() {
           />
 
           <Button
-            href="https://wa.me/5551999381964"
+            href={whatsappUrl()}
             variant="outline"
             className="w-fit z-10 mt-4"
           >
-            Fale conosco
+            Falar com a equipe pelo WhatsApp
           </Button>
         </motion.div>
       </div>

@@ -6,7 +6,7 @@ import { FaArrowLeft } from "react-icons/fa";
 
 export default function NotFound() {
   return (
-    <section className="min-h-screen bg-background flex items-center justify-center px-6">
+    <section className="min-h-screen flex items-center justify-center px-6">
       <motion.div
         initial={{ opacity: 0, y: 40 }}
         animate={{ opacity: 1, y: 0 }}

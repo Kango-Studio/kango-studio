@@ -31,7 +31,7 @@ const processSteps = [
 
 export default function ServiceProcess() {
   return (
-    <section className="py-24 bg-[#1C1822]">
+    <section className="py-24">
       <div className="container mx-auto px-4 md:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -66,7 +66,7 @@ export default function ServiceProcess() {
             >
               <div className={`w-full md:w-5/12 ${index % 2 === 0 ? "md:pr-12" : "md:pl-12"
                 }`}>
-                <div className="bg-[#2A2633] rounded-xl p-8 relative">
+                <div className="bg-surface ring-1 ring-white/10 rounded-xl p-8 relative">
                   <span className="absolute -top-6 left-8 text-4xl font-bold text-[#F56A84]/20">
                     {step.number}
                   </span>

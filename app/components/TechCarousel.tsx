@@ -28,10 +28,8 @@ export default function TechCarousel() {
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, ease: "easeOut" }}
       viewport={{ once: true }}
-      className="w-full py-12 bg-background relative overflow-hidden"
+      className="w-full py-12 relative overflow-hidden"
     >
-      {/* Spotlight na parte inferior */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[150px] bg-primary blur-[480px] opacity-10 pointer-events-none z-0" />
 
       <div className="relative max-w-[1100px] w-full mx-auto px-4 z-10">
         <h2 className="text-center text-lg md:text-xl font-poppins text-light mb-6 uppercase tracking-widest">
