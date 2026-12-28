@@ -1,5 +1,85 @@
+.hero {
+  --orbit-width: max(119%, 97rem);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding-block: clamp(7.5rem, 15svh, 11rem) clamp(7rem, 13svh, 10rem);
+  text-align: center;
+  font-family: var(--font-satoshi);
+  overflow: clip;
+}
+
+.hero::before {
+  background-position: center 48%, center, center, center;
+}
+
+.title {
+  margin: clamp(1.25rem, 3vh, 2rem) auto 0;
+  font-size: clamp(2.5rem, 6.7vw, 6.5rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -.049em;
+  text-wrap: balance;
+}
+
 .highlight {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 0 .06em .12em;
   color: transparent;
-  background: linear-gradient(105deg, #ff819b 10%, #ffadc7 55%, #c9acff);
+  background: linear-gradient(104deg, #ff7895 4%, #ffafc5 49%, #c3a5ff 98%);
   background-clip: text;
+}
+
+.description {
+  max-width: 39rem;
+  margin: 1rem auto 0;
+  color: var(--color-copy);
+  font-size: clamp(1.0625rem, 1.45vw, 1.3125rem);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.signature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  position: absolute;
+  inset: auto 0 clamp(1.75rem, 5.5svh, 4.5rem);
+  color: #c0b8d4;
+  font-size: .875rem;
+  letter-spacing: .055em;
+}
+
+.signature::before, .signature::after {
+  content: "";
+  width: clamp(1rem, 5vw, 4.5rem);
+  height: 1px;
+  background: linear-gradient(to right, transparent, #ff91b3a6);
+}
+
+.signature::after {
+  transform: rotate(180deg);
+  background-image: linear-gradient(to right, transparent, #b59bffa6);
+}
+
+@media (max-width: 40rem) {
+  .hero { --orbit-width: max(107rem, 180svh); }
+  .title { font-size: clamp(2.08rem, 10.5vw, 3.45rem); }
+  .signature { font-size: .75rem; gap: .65rem; }
+}
+
+@media (forced-colors: active) {
+  .highlight { color: CanvasText; }
+}
+
+@media (max-height: 42rem) and (max-width: 40rem) {
+  .hero { padding-block: 6rem 5.5rem; }
+  .title { margin-top: 1rem; }
+  .description { margin-top: .75rem; font-size: 1rem; line-height: 1.45; }
+  .signature { bottom: 1.5rem; }
 }

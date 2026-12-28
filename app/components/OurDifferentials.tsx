@@ -84,9 +84,7 @@ export default function OurDifferentials() {
             {...reveal()}
             className="text-light/70 mb-10 text-base leading-relaxed font-satoshi"
           >
-            Utilizamos as mesmas tecnologias adotadas por empresas como <strong>Netflix,
-              Facebook, Carrefour e McDonald's</strong> — com uma equipe experiente e especializada
-            em performance digital.
+            Trabalhamos direto com sua equipe, do primeiro esboço à publicação. Também desenvolvemos produtos white label para agências que precisam entregar projetos com a própria marca.
           </motion.p>
 
           <ul className="space-y-4">

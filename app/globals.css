@@ -39,6 +39,12 @@
   --color-background: #09091a;
   --color-surface: #1b192eee;
   --color-primary: #F56A84;
+  --color-copy: #d6d3e3;
+  --color-light: #f7f8fa;
+  --color-text-gray: #c0bcd0;
+  --text-section: clamp(2rem, 4.2vw, 4rem);
+  --text-section--line-height: 1.08;
+  --text-section--letter-spacing: -.045em;
   --color-text-light: #F7F8FA;
   --color-text-dark: #1C1822;
 
@@ -92,5 +98,21 @@ body::before {
 @media (prefers-reduced-motion: no-preference) {
   html:has(:target) {
     scroll-behavior: smooth;
+  }
+}
+
+@layer base {
+  html:has(#mobile-menu[open]) { overflow: hidden; }
+  :focus-visible { outline: 2px solid #ffadc7; outline-offset: 4px; }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-poppins);
+    font-size: clamp(.625rem, .9vw, .8125rem);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .18em;
+    color: #ffc1d2;
   }
 }

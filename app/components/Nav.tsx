@@ -1,127 +1,96 @@
 "use client";
 
-import { navItems, isActiveRoute } from "@/app/lib/navigation";
-import { whatsappUrl } from "@/app/lib/whatsapp";
-import WhatsAppLink from "./ui/WhatsAppLink";
-import Link from "next/link";
+import { Menu, X } from "lucide-react";
+import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaInstagram, FaWhatsapp } from "react-icons/fa6";
+import { navItems } from "@/app/lib/navigation";
+import { whatsappUrl } from "@/app/lib/whatsapp";
+import Container from "./ui/Container";
+import WhatsAppLink from "./ui/WhatsAppLink";
+import Wordmark from "./ui/Wordmark";
+import NavigationLink from "./ui/NavigationLink";
 
 function MenuLinks({ onSelect }: { onSelect?: () => void }) {
-  const pathname = usePathname();
-
-  return navItems.map(({ href, label }) => {
-    const active = isActiveRoute(pathname, href);
-    return (
-      <li key={href}>
-        <Link
-          href={href}
-          aria-current={active ? "page" : undefined}
-          onClick={onSelect}
-          className={`relative block w-fit py-1 md:py-2 transition-colors hover:text-primary ${active ? "text-primary" : ""}`}
-        >
-          {label}
-          {active && (
-            <motion.span
-              aria-hidden="true"
-              layoutId={onSelect ? "mobile-active-route" : "desktop-active-route"}
-              className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-primary"
-              transition={{ duration: 0.22, ease: "easeOut" }}
-            />
-          )}
-        </Link>
-      </li>
-    );
-  });
+  return navItems.map(item => (
+    <li key={item.href}>
+      <NavigationLink {...item} placement={onSelect ? "mobile" : "desktop"} onClick={onSelect} />
+    </li>
+  ));
 }
 
 export default function Nav() {
+  const dialog = useRef<HTMLDialogElement>(null);
   const [isOpen, setIsOpen] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const panel = dialog.current;
+    const desktop = window.matchMedia("(min-width: 64rem)");
+    const close = () => panel?.close();
+    close();
+    desktop.addEventListener("change", close);
+    return () => desktop.removeEventListener("change", close);
+  }, [pathname]);
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 backdrop-blur text-light">
-      <div className="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-        {/* Logo */}
-        <Link href="/" className="text-2xl tracking-widest">
-          <span className="text-light font-satoshi">KAN</span>
-          <span className="font-bold font-poppins text-primary">GO</span>
-        </Link>
-
-        {/* Menu Desktop */}
-        <ul className="hidden md:flex gap-8 text-sm font-poppins uppercase -tracking-tighter">
-          <MenuLinks />
-        </ul>
-
-        {/* Botão Desktop */}
-        <WhatsAppLink compact className="hidden md:inline-flex">Falar no WhatsApp</WhatsAppLink>
-
-        {/* Botão Hambúrguer */}
-        <button
-          className="md:hidden text-light text-2xl"
-          onClick={() => setIsOpen(!isOpen)}
-          aria-expanded={isOpen}
-          aria-label="Abrir menu"
-        >
-          ☰
-        </button>
-      </div>
-
-      {/* Menu Mobile */}
-      <AnimatePresence>
+    <header className="fixed inset-x-0 top-0 z-50 bg-background/80 backdrop-blur-xl">
+      <Container className="flex h-18 items-center justify-between lg:h-20">
+        <Wordmark />
+        <nav aria-label="Principal" className="hidden lg:block">
+          <ul className="flex items-center gap-6 font-poppins text-sm xl:gap-9">
+            <MenuLinks />
+          </ul>
+        </nav>
+        <div className="flex items-center gap-3">
+          <WhatsAppLink compact className="hidden sm:inline-flex">Vamos conversar</WhatsAppLink>
+          <button
+            type="button"
+            className="grid size-11 place-items-center rounded-xl bg-white/5 lg:hidden"
+            onClick={() => { dialog.current?.showModal(); setIsOpen(true); }}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            aria-label="Abrir menu"
+          >
+            <Menu aria-hidden="true" />
+          </button>
+        </div>
+      </Container>
+      <dialog
+        id="mobile-menu"
+        ref={dialog}
+        aria-label="Menu de navegação"
+        className="ml-auto h-dvh max-h-none w-[min(88vw,24rem)] max-w-none bg-background text-text-light backdrop:bg-black/55"
+        onClose={() => setIsOpen(false)}
+        onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}
+      >
         {isOpen && (
           <motion.div
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
-            className="fixed top-0 right-0 h-dvh w-3/4 bg-background text-light z-50 p-6 md:hidden shadow-lg"
+            initial={{ x: 18, opacity: 0.8 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="flex min-h-full flex-col px-6 pb-8"
           >
-            <div className="flex justify-between items-center mb-8">
-              <span className="text-xl font-bold">Menu</span>
-              <button
-                className="text-3xl"
-                onClick={() => setIsOpen(false)}
-                aria-label="Fechar menu"
-              >
-                ×
+            <div className="flex h-18 items-center justify-between">
+              <span className="eyebrow">Menu</span>
+              <button type="button" className="grid size-11 place-items-center" onClick={() => dialog.current?.close()} aria-label="Fechar menu">
+                <X aria-hidden="true" />
               </button>
             </div>
-
-            {/* Menu links */}
-            <ul className="flex flex-col gap-4 text-lg font-poppins mb-16">
-              <MenuLinks onSelect={() => setIsOpen(false)} />
-              <li>
-                <WhatsAppLink compact className="w-full" onClick={() => setIsOpen(false)}>
-                  Falar no WhatsApp
-                </WhatsAppLink>
-              </li>
-            </ul>
-
-            {/* Rodapé com ícones sociais */}
-            <div className="absolute bottom-6 left-6 flex gap-6">
-              <Link
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-              >
-                <FaWhatsapp className="w-6 h-6 text-light hover:text-primary transition" />
-              </Link>
-              <Link
-                href="https://instagram.com/kangostudiio"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Instagram"
-              >
-                <FaInstagram className="w-6 h-6 text-light hover:text-primary transition" />
-              </Link>
+            <nav aria-label="Principal">
+              <ul className="my-6 flex flex-col gap-3 font-satoshi text-2xl font-medium">
+                <MenuLinks onSelect={() => dialog.current?.close()} />
+              </ul>
+            </nav>
+            <WhatsAppLink className="w-full" onClick={() => dialog.current?.close()}>Vamos conversar</WhatsAppLink>
+            <div className="mt-auto flex gap-6 pt-8">
+              <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><FaWhatsapp size={23} /></a>
+              <a href="https://instagram.com/kangostudiio" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram size={23} /></a>
             </div>
-
           </motion.div>
         )}
-      </AnimatePresence>
-    </nav>
+      </dialog>
+    </header>
   );
 }

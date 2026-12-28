@@ -13,13 +13,13 @@ const items = [
   },
   {
     icon: <FaCode />,
-    title: "Código de verdade",
+    title: "Engenharia de software",
     desc: "React, Next.js, Tailwind e TypeScript. Sem templates ou plataformas limitadas.",
   },
   {
     icon: <FaRocket />,
     title: "Alta performance",
-    desc: "Sites rápidos, responsivos e prontos para rankear no Google desde o dia 1.",
+    desc: "Otimizamos imagens, código e carregamento para que as páginas abram rapidamente, inclusive no celular.",
   },
   {
     icon: <FaChartLine />,

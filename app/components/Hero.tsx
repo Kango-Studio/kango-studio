@@ -1,24 +1,30 @@
+import { ArrowRight } from "lucide-react";
+import Button from "./ui/Button";
+import Container from "./ui/Container";
 import WhatsAppLink from "./ui/WhatsAppLink";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
   return (
-    <section className="orbit-hero relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pt-24 pb-16 text-center font-satoshi">
-      <div>
-        <p className="mb-5 text-[11px] font-medium tracking-[.16em] text-[#ffc1d2] uppercase sm:text-sm">
-          Desenvolvimento de software
-        </p>
-        <h1 className="text-[clamp(2.4rem,5.9vw,6rem)] leading-[1.05] font-bold tracking-[-.05em] text-balance">
-          Sites, sistemas e aplicativos{" "}
-          <span className={`block ${styles.highlight}`}>sob medida</span>
+    <section aria-labelledby="hero-title" className={`orbit-hero ${styles.hero}`}>
+      <Container>
+        <p lang="en" className="eyebrow">Design. Engineering. Strategy.</p>
+        <h1 id="hero-title" className={styles.title}>
+          Transformamos ideias em{" "}
+          <span className={styles.highlight}>experiências digitais.</span>
         </h1>
-        <p className="mx-auto mt-5 max-w-[38rem] text-lg leading-relaxed text-balance text-[#d6d3e3] sm:text-xl">
-          Criamos sites e landing pages para atrair clientes, sistemas para automatizar processos e apps para vender e atender pelo celular.
+        <p className={styles.description}>
+          Criamos sites, sistemas e aplicativos sob medida para empresas e ampliamos a capacidade de entrega de agências e equipes de tecnologia.
         </p>
-        <div className="mt-8">
-          <WhatsAppLink />
+        <div className="mx-auto mt-6 flex max-w-xs flex-col justify-center gap-3 sm:mt-8 sm:max-w-none sm:flex-row lg:mt-10">
+          <WhatsAppLink>Vamos construir juntos</WhatsAppLink>
+          <Button href="/projetos" variant="secondary" className="group">
+            Explore nossos projetos
+            <ArrowRight size={18} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-1" />
+          </Button>
         </div>
-      </div>
+      </Container>
+      <p lang="en" className={styles.signature}>We Can Go. We Code. We Convert.</p>
     </section>
   );
 }

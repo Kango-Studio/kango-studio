@@ -2,31 +2,24 @@
 
 import { reveal } from "@/app/lib/motion";
 import { whatsappUrl } from "@/app/lib/whatsapp";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { navItems, isActiveRoute } from "@/app/lib/navigation";
+import Container from "./ui/Container";
+import NavigationLink from "./ui/NavigationLink";
+import Wordmark from "./ui/Wordmark";
+import { navItems } from "@/app/lib/navigation";
 import { motion } from "framer-motion";
 import { FaGithub, FaInstagram, FaLinkedin, FaWhatsapp } from "react-icons/fa6";
 
 const footerItems = [...navItems, { href: "/privacidade", label: "Privacidade" }];
 
 export default function Footer() {
-  const pathname = usePathname();
-
   return (
     <footer className="relative border-t border-white/10 bg-background/40 text-light">
-      <motion.div
-        {...reveal()}
-        className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-12"
-      >
+      <Container className="grid gap-12 py-16 md:grid-cols-3">
         {/* Logo e descrição */}
         <div>
-          <Link href="/" className="text-2xl tracking-widest">
-            <span className="text-light font-satoshi">KAN</span>
-            <span className="font-bold font-poppins text-primary">GO</span>
-          </Link>
+          <Wordmark />
           <p className="text-sm text-text-gray mt-4 font-satoshi font-medium leading-relaxed max-w-sm">
-            Desenvolvimento de sites, landing pages, sistemas e aplicativos sob medida.
+            Estúdio de design e desenvolvimento de produtos digitais. Parceiro de empresas, agências e equipes de tecnologia.
           </p>
         </div>
 
@@ -35,15 +28,8 @@ export default function Footer() {
           <span className="text-light font-semibold mb-2 uppercase tracking-wide">
             Navegação
           </span>
-          {footerItems.map(({ href, label }) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={isActiveRoute(pathname, href) ? "page" : undefined}
-              className="w-fit font-satoshi font-medium transition-colors hover:text-primary aria-[current=page]:text-primary aria-[current=page]:underline underline-offset-4"
-            >
-              {label}
-            </Link>
+          {footerItems.map(item => (
+            <NavigationLink key={item.href} {...item} placement="footer" />
           ))}
         </div>
 
@@ -70,6 +56,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="hover:text-primary transition"
             >
+              <span className="sr-only">Instagram</span>
               <FaInstagram />
             </a>
             <a
@@ -78,6 +65,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="hover:text-primary transition"
             >
+              <span className="sr-only">LinkedIn</span>
               <FaLinkedin />
             </a>
             <a
@@ -86,19 +74,20 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="hover:text-primary transition"
             >
+              <span className="sr-only">GitHub</span>
               <FaGithub />
             </a>
           </div>
           <span className="text-text-gray text-md font-satoshi font-medium">Torres - RS</span>
         </motion.div>
-      </motion.div>
+      </Container>
 
       {/* Créditos finais */}
       <motion.div
         {...reveal()}
         className="border-t border-white/10 py-6 text-center font-satoshi font-medium text-sm text-text-gray"
       >
-        © {new Date().getFullYear()} KANGO Studio. Feito com ♥ em React, por devs de verdade.
+        © {new Date().getFullYear()} KANGO Studio. We Can Go. We Code. We Convert.
       </motion.div>
     </footer>
   );

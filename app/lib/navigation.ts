@@ -1,8 +1,11 @@
+import { partnershipUrl } from "./whatsapp";
+
 export const navItems = [
   { href: "/", label: "Home" },
-  { href: "/sobre", label: "Sobre" },
   { href: "/servicos", label: "Serviços" },
   { href: "/projetos", label: "Projetos" },
+  { href: "/sobre", label: "Sobre" },
+  { href: partnershipUrl, label: "Parceiros" },
   { href: "/contato", label: "Contato" },
 ];
 

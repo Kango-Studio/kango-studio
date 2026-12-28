@@ -2,6 +2,7 @@
 import { reveal } from "@/app/lib/motion";
 import { useState, useEffect, useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
+import SectionHeading from "./ui/SectionHeading";
 import WhatsAppLink from "./ui/WhatsAppLink";
 import Image from "next/image";
 import { StaticImageData } from "next/image";
@@ -85,19 +86,15 @@ export default function TestimonialSlider() {
   }, [currentSlide, inView, reduceMotion]);
 
   return (
-    <section className="py-24">
+    <section id="depoimentos" className="py-24">
       <div className="w-full px-4 md:px-8">
         <motion.div
           {...reveal()}
           className="text-center mb-16"
         >
-          <span className="inline-block font-poppins py-1.5 px-4 bg-[#F56A84]/10 text-[#F56A84] rounded-full text-sm font-medium mb-6">
-            DEPOIMENTOS
-          </span>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 font-poppins">O que nossos <span className="text-[#F56A84]">clientes</span> dizem</h2>
-          <p className="text-[#888888] font-satoshi max-w-2xl mx-auto">
-            A satisfação dos nossos clientes é o melhor indicador da qualidade do nosso trabalho.
-          </p>
+          <SectionHeading eyebrow="Depoimentos">
+            O que nossos <span className="text-primary">clientes</span> dizem
+          </SectionHeading>
         </motion.div>
 
         <div ref={slider} className="relative max-w-4xl mx-auto">
