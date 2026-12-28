@@ -1,0 +1,209 @@
+[
+  {
+    "slug": "sj-pools",
+    "title": "SJ Pools & Landscaping",
+    "category": "Site",
+    "gallery": [
+      {
+        "src": "/projects/sj-pools/cover.jpg",
+        "alt": "Página inicial, carrossel de projetos",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/sj-pools/projects.jpg",
+        "alt": "Página de projetos",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/sj-pools/gallery.jpg",
+        "alt": "Galeria de projetos",
+        "width": 1348,
+        "height": 926
+      }
+    ]
+  },
+  {
+    "slug": "zip-system",
+    "title": "Ziip Delivery — Plataforma",
+    "category": "Sistema",
+    "gallery": [
+      {
+        "src": "/projects/zip-system/cover.jpg",
+        "alt": "Dashboard demonstrativo",
+        "width": 1353,
+        "height": 929
+      },
+      {
+        "src": "/projects/zip-system/login.jpg",
+        "alt": "Tela de autenticação sem credenciais",
+        "width": 1363,
+        "height": 936
+      },
+      {
+        "src": "/projects/zip-system/menu.jpg",
+        "alt": "Gestão do cardápio",
+        "width": 1353,
+        "height": 929
+      },
+      {
+        "src": "/projects/zip-system/orders.jpg",
+        "alt": "Quadro de pedidos sem registros",
+        "width": 1353,
+        "height": 929
+      }
+    ]
+  },
+  {
+    "slug": "hon-arquitetura",
+    "title": "HON Arquitetura",
+    "category": "Site",
+    "gallery": [
+      {
+        "src": "/projects/hon-arquitetura/cover.jpg",
+        "alt": "Página inicial e galeria",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/hon-arquitetura/project.jpg",
+        "alt": "Página individual Varandas",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/hon-arquitetura/gallery.jpg",
+        "alt": "Galeria fotográfica do projeto",
+        "width": 1348,
+        "height": 926
+      }
+    ]
+  },
+  {
+    "slug": "wolk",
+    "title": "Wolk Incorporadora",
+    "category": "Site",
+    "gallery": [
+      {
+        "src": "/projects/wolk/cover.jpg",
+        "alt": "Página inicial da incorporadora",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/wolk/developments.jpg",
+        "alt": "Catálogo de empreendimentos e filtros",
+        "width": 1348,
+        "height": 926
+      }
+    ]
+  },
+  {
+    "slug": "asc-website",
+    "title": "ASC Assessoria Contábil",
+    "category": "Site",
+    "gallery": [
+      {
+        "src": "/projects/asc-website/cover.jpg",
+        "alt": "Apresentação dos serviços",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/asc-website/home.jpg",
+        "alt": "Página inicial com vídeo institucional",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/asc-website/about.jpg",
+        "alt": "Página sobre a empresa",
+        "width": 1348,
+        "height": 926
+      }
+    ]
+  },
+  {
+    "slug": "hon-construtora",
+    "title": "HON Construtora",
+    "category": "Site",
+    "gallery": [
+      {
+        "src": "/projects/hon-construtora/cover.jpg",
+        "alt": "Detalhe Casa Riva Del Mare",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/hon-construtora/works.jpg",
+        "alt": "Listagem de obras",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/hon-construtora/home.jpg",
+        "alt": "Página inicial com vídeo",
+        "width": 1348,
+        "height": 926
+      }
+    ]
+  },
+  {
+    "slug": "zip-website",
+    "title": "Ziip Delivery — Parceiros",
+    "category": "Landing page",
+    "gallery": [
+      {
+        "src": "/projects/zip-website/cover.jpg",
+        "alt": "Hero da landing page",
+        "width": 1341,
+        "height": 921
+      },
+      {
+        "src": "/projects/zip-website/benefits.jpg",
+        "alt": "Seção de diferenciais e proposta",
+        "width": 1341,
+        "height": 921
+      }
+    ]
+  },
+  {
+    "slug": "supreme-clube",
+    "title": "Supreme Clube de Benefícios",
+    "category": "Landing page",
+    "gallery": [
+      {
+        "src": "/projects/supreme-clube/cover.jpg",
+        "alt": "Hero da landing page",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/supreme-clube/plans.jpg",
+        "alt": "Comparação de planos",
+        "width": 1348,
+        "height": 926
+      }
+    ]
+  },
+  {
+    "slug": "forte-gps",
+    "title": "ForteGPS",
+    "category": "Site",
+    "gallery": [
+      {
+        "src": "/projects/forte-gps/cover.jpg",
+        "alt": "Apresentação dos serviços",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/forte-gps/about.jpg",
+        "alt": "Página institucional",
+        "width": 1348,
+        "height": 926
+      }
+    ]
+  }
+]
