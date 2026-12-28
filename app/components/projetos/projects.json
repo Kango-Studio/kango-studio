@@ -56,6 +56,56 @@
     ]
   },
   {
+    "slug": "asc-app",
+    "title": "ASC Mobile",
+    "category": "Aplicativo",
+    "gallery": [
+      {
+        "src": "/projects/asc-app/cover.jpg",
+        "alt": "Tela inicial e guias a pagar",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/asc-app/guides.jpg",
+        "alt": "Guias, pagamento por PIX e notificações",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/asc-app/documents.jpg",
+        "alt": "Documentos e conta do cliente",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/asc-app/dark.jpg",
+        "alt": "Aplicativo no modo escuro",
+        "width": 1348,
+        "height": 926
+      }
+    ]
+  },
+  {
+    "slug": "gomotors",
+    "title": "GoMotors",
+    "category": "Aplicativo",
+    "gallery": [
+      {
+        "src": "/projects/gomotors/cover.jpg",
+        "alt": "Identidade e lista de motoboys",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/gomotors/couriers.jpg",
+        "alt": "Tela de abertura e status dos motoboys",
+        "width": 1348,
+        "height": 926
+      }
+    ]
+  },
+  {
     "slug": "hon-arquitetura",
     "title": "HON Arquitetura",
     "category": "Site",
