@@ -1,4 +1,6 @@
-import { whatsappUrl } from "@/app/lib/whatsapp";
+import WhatsAppLink from "../ui/WhatsAppLink";
+import Button from "../ui/Button";
+import { ArrowDown } from "lucide-react";
 
 export default function ServicesHero() {
   return (
@@ -13,33 +15,19 @@ export default function ServicesHero() {
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
-            Desenvolvimento de <span className="text-primary">sites, sistemas e apps</span>
+            Desenvolvimento de <span className="text-primary">sites, landing pages, sistemas e apps</span>
           </h1>
 
           <p className="text-lg md:text-xl text-[#d6d3e3] mb-10">
-            Do primeiro protótipo ao lançamento, desenvolvemos o software que sua empresa precisa para vender, atender e organizar a operação.
+            Atraia clientes com sites e landing pages, simplifique a operação com sistemas e ofereça seus serviços pelo celular.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href={whatsappUrl()}
-              className="py-4 px-8 bg-[#F56A84] hover:bg-[#F56A84]/90 text-white rounded-lg font-medium transition-colors duration-300 flex items-center justify-center"
-            >
-              Orçar pelo WhatsApp
-              <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-              </svg>
-            </a>
+            <WhatsAppLink>Orçar pelo WhatsApp</WhatsAppLink>
 
-            <a
-              href="#servicos"
-              className="py-4 px-8 bg-transparent border border-[#F56A84] text-[#F56A84] hover:bg-[#F56A84]/10 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center"
-            >
-              Ver serviços
-              <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
-            </a>
+            <Button href="#servicos" variant="secondary">
+              Ver serviços <ArrowDown size={18} aria-hidden="true" />
+            </Button>
           </div>
         </div>
       </div>

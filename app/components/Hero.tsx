@@ -13,7 +13,7 @@ export default function Hero() {
           <span className={`block ${styles.highlight}`}>sob medida</span>
         </h1>
         <p className="mx-auto mt-5 max-w-[38rem] text-lg leading-relaxed text-balance text-[#d6d3e3] sm:text-xl">
-          A Kango cria sites para atrair clientes, sistemas para automatizar processos e apps para vender e atender pelo celular.
+          Criamos sites e landing pages para atrair clientes, sistemas para automatizar processos e apps para vender e atender pelo celular.
         </p>
         <div className="mt-8">
           <WhatsAppLink />

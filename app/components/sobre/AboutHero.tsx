@@ -1,4 +1,7 @@
 
+import Button from "../ui/Button";
+import { ArrowDown } from "lucide-react";
+
 export default function AboutHero() {
   return (
     <section className="orbit-hero orbit-hero-inner relative isolate pt-24 pb-16 w-full min-h-svh md:min-h-[80vh] flex items-center justify-center overflow-hidden">
@@ -21,15 +24,9 @@ export default function AboutHero() {
           </p>
 
           <div>
-            <a
-              href="#essencia"
-              className="inline-flex font-satoshi items-center py-4 px-8 bg-[#F56A84] hover:bg-[#F56A84]/90 text-white rounded-lg font-medium transition-colors duration-300"
-            >
-              Conheça nossa jornada
-              <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
-              </svg>
-            </a>
+            <Button href="#essencia">
+              Conheça nossa jornada <ArrowDown size={18} aria-hidden="true" />
+            </Button>
           </div>
         </div>
       </div>

@@ -2,14 +2,14 @@ import { pageMetadata } from "@/app/lib/seo";
 import ServicesCTA from "../components/servicos/ServicesCTA";
 import ServicesFeatures from "../components/servicos/ServicesFeatures";
 import ServicesHero from "../components/servicos/ServicesHero";
-import ServicesPricing from "../components/servicos/ServicesPricing";
+import ProjectQuote from "../components/servicos/ProjectQuote";
 import ServiceProcess from "../components/servicos/ServicesProcess";
 import TestimonialSlider from "../components/TestimonialsSlider";
 
 export const metadata = pageMetadata(
   "/servicos",
   "Desenvolvimento de sites, sistemas e apps",
-  "Conheça os serviços da Kango Studio, veja preços de sites e lojas virtuais e solicite uma proposta para seu sistema ou aplicativo.",
+  "Conheça nossos sites, landing pages, sistemas e aplicativos. Escolha os serviços que sua empresa precisa e peça um orçamento personalizado pelo WhatsApp.",
 );
 
 export default function Servicos() {
@@ -18,7 +18,7 @@ export default function Servicos() {
       <ServicesHero />
       <ServicesFeatures />
       <ServiceProcess />
-      <ServicesPricing />
+      <ProjectQuote />
       <TestimonialSlider />
       <ServicesCTA />
     </>

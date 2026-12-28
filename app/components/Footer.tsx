@@ -26,7 +26,7 @@ export default function Footer() {
             <span className="font-bold font-poppins text-primary">GO</span>
           </Link>
           <p className="text-sm text-text-gray mt-4 font-satoshi font-medium leading-relaxed max-w-sm">
-            Desenvolvimento de sites, lojas virtuais, sistemas e aplicativos sob medida.
+            Desenvolvimento de sites, landing pages, sistemas e aplicativos sob medida.
           </p>
         </div>
 

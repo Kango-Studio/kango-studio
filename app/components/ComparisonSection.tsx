@@ -1,14 +1,13 @@
 "use client";
 
 import { reveal } from "@/app/lib/motion";
-import { whatsappUrl } from "@/app/lib/whatsapp";
 import { motion } from "framer-motion";
 import {
   FaCheckCircle,
   FaTimesCircle,
 } from "react-icons/fa";
 import kangarooIcon from "@/public/kango-small.webp";
-import Button from "./ui/Button";
+import WhatsAppLink from "./ui/WhatsAppLink";
 
 export default function ComparisonSection() {
   const itemsWrong = [
@@ -85,7 +84,7 @@ export default function ComparisonSection() {
         </motion.div>
       </div>
       <div className="flex justify-center my-12">
-        <Button href={whatsappUrl("um site")}>Pedir orçamento para meu site</Button>
+        <WhatsAppLink project="um site">Pedir orçamento para meu site</WhatsAppLink>
       </div>
     </section>
   );

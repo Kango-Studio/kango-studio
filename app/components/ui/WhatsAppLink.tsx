@@ -1,22 +1,29 @@
 import { FaWhatsapp } from "react-icons/fa6";
 import { whatsappUrl } from "@/app/lib/whatsapp";
+import Button from "./Button";
 
 export default function WhatsAppLink({
   project,
   children = "Pedir orçamento pelo WhatsApp",
+  compact = false,
+  className,
+  onClick,
 }: {
   project?: string;
   children?: React.ReactNode;
+  compact?: boolean;
+  className?: string;
+  onClick?: () => void;
 }) {
   return (
-    <a
+    <Button
       href={whatsappUrl(project)}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-4 py-4 font-satoshi text-sm font-bold text-background shadow-[0_8px_36px_#f56a8430] transition hover:brightness-110 sm:px-6 sm:text-base"
+      size={compact ? "sm" : "md"}
+      className={className}
+      onClick={onClick}
     >
-      <FaWhatsapp size={21} aria-hidden="true" />
+      <FaWhatsapp size={compact ? 18 : 21} className="shrink-0" aria-hidden="true" />
       {children}
-    </a>
+    </Button>
   );
 }

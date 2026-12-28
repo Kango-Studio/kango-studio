@@ -1,7 +1,6 @@
 "use client";
 
 import { reveal } from "@/app/lib/motion";
-import { whatsappUrl } from "@/app/lib/whatsapp";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import {
@@ -14,7 +13,7 @@ import {
 } from "react-icons/fa";
 import layoutHero from "@/app/images/layout-hero.webp";
 import kangarooIcon from "@/public/kango-small.webp";
-import Button from "./ui/Button";
+import WhatsAppLink from "./ui/WhatsAppLink";
 
 const items = [
   {
@@ -121,21 +120,15 @@ export default function OurDifferentials() {
           className="relative flex flex-col items-center gap-6 max-w-md mx-auto"
         >
           {/* Glow ao redor da imagem */}
-          <div className="absolute -top-10 -left-10 w-[320px] h-[320px] bg-primary rounded-full blur-[100px] opacity-30 z-0" />
+          <div className="pointer-events-none absolute -top-10 -left-10 w-[320px] h-[320px] bg-primary rounded-full blur-[100px] opacity-30 z-0" />
 
           <img
             src={layoutHero.src} loading="lazy" width={layoutHero.width} height={layoutHero.height}
             alt="Ilustração representativa do nosso diferencial"
-            className="relative z-10 rounded-xl shadow-xl w-full max-w-md border border-border motion-safe:transition-transform motion-safe:hover:scale-105"
+            className="relative z-10 w-full max-w-md motion-safe:transition-transform motion-safe:hover:scale-105"
           />
 
-          <Button
-            href={whatsappUrl()}
-            variant="outline"
-            className="w-fit z-10 mt-4"
-          >
-            Falar com a equipe pelo WhatsApp
-          </Button>
+          <WhatsAppLink>Falar com a equipe</WhatsAppLink>
         </motion.div>
       </div>
     </section>

@@ -1,4 +1,4 @@
-import { whatsappUrl } from "@/app/lib/whatsapp";
+import WhatsAppLink from "../ui/WhatsAppLink";
 
 export default function ProjectsHero() {
   return (
@@ -21,15 +21,7 @@ export default function ProjectsHero() {
         </p>
 
         <div>
-          <a
-            href={whatsappUrl()}
-            className="py-4 px-8 font-poppins bg-[#F56A84] hover:bg-[#F56A84]/90 text-white rounded-lg font-medium transition-colors duration-300 inline-flex items-center"
-          >
-            Falar sobre meu projeto
-            <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </a>
+          <WhatsAppLink>Falar sobre meu projeto</WhatsAppLink>
         </div>
       </div>
     </section>

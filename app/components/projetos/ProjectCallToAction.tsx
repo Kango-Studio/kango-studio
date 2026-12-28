@@ -1,8 +1,9 @@
 "use client";
 import { reveal } from "@/app/lib/motion";
-import Link from "next/link";
-import { whatsappUrl } from "@/app/lib/whatsapp";
+import WhatsAppLink from "../ui/WhatsAppLink";
 import { motion } from "framer-motion";
+import Button from "../ui/Button";
+import { ArrowRight } from "lucide-react";
 
 export default function ProjectCallToAction() {
   return (
@@ -30,27 +31,11 @@ export default function ProjectCallToAction() {
               {...reveal()}
               className="flex flex-col sm:flex-row justify-center gap-4 mt-8"
             >
-              <a
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="py-4 px-8 bg-[#F56A84] hover:bg-[#F56A84]/90 font-poppins text-white rounded-lg font-medium transition-colors duration-300 flex items-center justify-center"
-              >
-                Iniciar projeto
-                <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                </svg>
-              </a>
+              <WhatsAppLink>Iniciar projeto</WhatsAppLink>
 
-              <Link
-                href="/servicos"
-                className="py-4 px-8 font-poppins bg-transparent border border-[#F56A84] text-[#F56A84] hover:bg-[#F56A84]/10 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center"
-              >
-                Ver serviços
-                <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-              </Link>
+              <Button href="/servicos" variant="secondary">
+                Ver serviços <ArrowRight size={18} aria-hidden="true" />
+              </Button>
             </motion.div>
           </div>
 

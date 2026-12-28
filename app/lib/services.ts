@@ -1,26 +1,26 @@
 export const services = [
   {
-    title: "Sites e landing pages",
-    project: "um site ou uma landing page",
-    description: "Apresente sua empresa no Google e facilite o pedido de orçamento pelo WhatsApp.",
-    features: ["Sites institucionais", "Páginas de campanha", "SEO técnico", "Formulários de contato"],
+    title: "Sites",
+    project: "um site",
+    description: "Ajude clientes a encontrar sua empresa no Google, conhecer seus serviços e pedir um orçamento em poucos cliques.",
+    features: ["Sites institucionais", "Catálogos e lojas virtuais", "SEO técnico", "Contato pelo WhatsApp"],
   },
   {
-    title: "Sistemas sob medida",
+    title: "Landing Pages",
+    project: "uma landing page",
+    description: "Leve quem clicou no seu anúncio direto à oferta, com uma página focada em gerar cadastros, pedidos ou vendas.",
+    features: ["Páginas de campanha", "Textos de venda", "Formulários de captação", "Integração com CRM"],
+  },
+  {
+    title: "Sistemas",
     project: "um sistema sob medida",
-    description: "Reúna pedidos, tarefas e relatórios em um sistema que acompanha a rotina da sua equipe.",
+    description: "Reduza o retrabalho da equipe. Centralize pedidos, automatize tarefas repetitivas e acompanhe resultados sem cruzar planilhas.",
     features: ["Painéis de gestão", "Automação de processos", "Integração com APIs", "Controle de acesso"],
   },
   {
-    title: "Aplicativos móveis",
+    title: "Aplicativos",
     project: "um aplicativo móvel",
-    description: "Permita que seus clientes agendem serviços, façam pedidos e acompanhem tudo pelo celular.",
+    description: "Facilite o dia a dia dos clientes com um app para agendar serviços, repetir pedidos e acompanhar entregas pelo celular.",
     features: ["Design de interfaces", "Protótipos interativos", "Área do cliente", "Integração com sistemas"],
-  },
-  {
-    title: "Lojas virtuais",
-    project: "uma loja virtual",
-    description: "Venda online com catálogo, pagamentos, estoque e frete integrados à sua operação.",
-    features: ["Catálogo de produtos", "Gestão de estoque", "Meios de pagamento", "Cálculo de frete"],
   },
 ];

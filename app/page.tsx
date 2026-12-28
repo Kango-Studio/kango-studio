@@ -12,7 +12,7 @@ import ScrollToTop from "./components/ui/ScrollToTop";
 export const metadata = pageMetadata(
   "/",
   "Sites, sistemas e aplicativos sob medida",
-  "A Kango Studio desenvolve sites, landing pages, lojas virtuais, sistemas e aplicativos sob medida. Peça um orçamento pelo WhatsApp.",
+  "A Kango Studio desenvolve sites, landing pages, sistemas e aplicativos sob medida. Peça um orçamento pelo WhatsApp.",
 );
 
 export default function Home() {

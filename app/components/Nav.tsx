@@ -2,6 +2,7 @@
 
 import { navItems, isActiveRoute } from "@/app/lib/navigation";
 import { whatsappUrl } from "@/app/lib/whatsapp";
+import WhatsAppLink from "./ui/WhatsAppLink";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -54,12 +55,7 @@ export default function Nav() {
         </ul>
 
         {/* Botão Desktop */}
-        <Link
-          href={whatsappUrl()}
-          className="hidden md:block bg-primary text-white px-4 py-2 rounded-xl text-sm font-poppins font-medium hover:brightness-110 transition"
-        >
-          Falar no WhatsApp
-        </Link>
+        <WhatsAppLink compact className="hidden md:inline-flex">Falar no WhatsApp</WhatsAppLink>
 
         {/* Botão Hambúrguer */}
         <button
@@ -97,13 +93,9 @@ export default function Nav() {
             <ul className="flex flex-col gap-4 text-lg font-poppins mb-16">
               <MenuLinks onSelect={() => setIsOpen(false)} />
               <li>
-                <Link
-                  href={whatsappUrl()}
-                  onClick={() => setIsOpen(false)}
-                  className="block bg-primary text-white text-center px-4 py-2 rounded-xl font-medium"
-                >
+                <WhatsAppLink compact className="w-full" onClick={() => setIsOpen(false)}>
                   Falar no WhatsApp
-                </Link>
+                </WhatsAppLink>
               </li>
             </ul>
 

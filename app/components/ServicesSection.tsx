@@ -1,10 +1,11 @@
 import Reveal from "@/app/components/ui/Reveal";
-import Link from "next/link";
-import { PanelsTopLeft, Workflow, Smartphone, ShoppingBag, ArrowUpRight } from "lucide-react";
+import Button from "./ui/Button";
+import { FaWhatsapp } from "react-icons/fa6";
+import { PanelsTopLeft, MousePointerClick, Workflow, Smartphone, ArrowRight } from "lucide-react";
 import { services } from "@/app/lib/services";
 import { whatsappUrl } from "@/app/lib/whatsapp";
 
-const icons = [PanelsTopLeft, Workflow, Smartphone, ShoppingBag];
+const icons = [PanelsTopLeft, MousePointerClick, Workflow, Smartphone];
 
 export default function ServicesSection() {
   return (
@@ -21,23 +22,23 @@ export default function ServicesSection() {
                 <Icon size={30} className="mb-5 text-primary" aria-hidden="true" />
                 <h3 className="mb-2 font-poppins text-lg font-semibold">{title}</h3>
                 <p className="mb-6 grow font-satoshi leading-relaxed text-[#d6d3e3]">{description}</p>
-                <a
+                <Button
                   href={whatsappUrl(project)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  variant="subtle"
+                  size="sm"
                   aria-label={`Pedir orçamento para ${project} pelo WhatsApp`}
-                  className="inline-flex items-center gap-1 font-satoshi font-bold text-primary hover:underline"
+                  className="self-start"
                 >
-                  Pedir orçamento <ArrowUpRight size={17} aria-hidden="true" />
-                </a>
+                  <FaWhatsapp size={18} aria-hidden="true" /> Pedir orçamento
+                </Button>
               </article>
             </Reveal>
           );
         })}
       </div>
-      <Link href="/servicos" className="mt-10 inline-block font-satoshi font-medium underline underline-offset-4 hover:text-primary">
-        Ver serviços e preços
-      </Link>
+      <Button href="/servicos" variant="secondary" className="mt-10">
+        Conhecer os serviços <ArrowRight size={18} aria-hidden="true" />
+      </Button>
     </section>
   );
 }
