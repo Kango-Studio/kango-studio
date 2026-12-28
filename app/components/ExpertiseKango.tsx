@@ -1,7 +1,7 @@
 "use client";
 
+import { reveal } from "@/app/lib/motion";
 import { motion } from "framer-motion";
-import Tilt from "react-parallax-tilt";
 import { FaLightbulb, FaCode, FaRocket, FaChartLine } from "react-icons/fa";
 import Button from "./ui/Button";
 
@@ -34,10 +34,7 @@ export default function ExpertiseKango() {
 
       <div className="max-w-7xl mx-auto text-center z-10 relative">
         <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          {...reveal()}
           className="text-3xl md:text-4xl font-satoshi font-semibold mb-10"
         >
           Transforme sua presença online com a{" "}
@@ -49,49 +46,24 @@ export default function ExpertiseKango() {
           {items.map((item, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1, duration: 0.6 }}
-              viewport={{ once: true }}
+              {...reveal(index)}
             >
-              <Tilt
-                glareEnable={true}
-                glareMaxOpacity={0.2}
-                scale={1.03}
-                transitionSpeed={800}
-                tiltMaxAngleX={10}
-                tiltMaxAngleY={10}
-                className="rounded-xl"
-              >
-                <div className="bg-surface border border-white/10 rounded-xl p-6 shadow-lg hover:border-primary transition-all duration-300">
-                  <motion.div
-                    initial={{ scale: 0, opacity: 0 }}
-                    whileInView={{ scale: 1, opacity: 1 }}
-                    whileHover={{ scale: 1.2 }}
-                    transition={{ duration: 0.5, ease: "backOut" }}
-                    className="text-primary text-2xl mb-3"
-                  >
-                    {item.icon}
-                  </motion.div>
-
-                  <h3 className="text-lg font-poppins font-semibold mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-white/75 font-satoshi">
-                    {item.desc}
-                  </p>
-                </div>
-              </Tilt>
+              <div className="bg-surface border border-white/10 rounded-xl p-6 shadow-lg hover:border-primary motion-safe:hover:-translate-y-1 transition-[translate,border-color] duration-200">
+                <div className="text-primary text-2xl mb-3">{item.icon}</div>
+                <h3 className="text-lg font-poppins font-semibold mb-2">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-white/75 font-satoshi">
+                  {item.desc}
+                </p>
+              </div>
             </motion.div>
           ))}
         </div>
 
         {/* Botão final */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5, duration: 0.6 }}
-          viewport={{ once: true }}
+          {...reveal()}
           className="mt-10"
         >
           <Button href="/contato" variant="primary">

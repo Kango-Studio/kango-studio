@@ -1,5 +1,6 @@
 "use client";
 
+import { reveal } from "@/app/lib/motion";
 import { whatsappUrl } from "@/app/lib/whatsapp";
 import { useState } from "react";
 import { motion } from "framer-motion";
@@ -12,7 +13,7 @@ import {
   FaPenFancy,
 } from "react-icons/fa";
 import layoutHero from "@/app/images/layout-hero.webp";
-import kangarooIcon from "@/public/kango-icon.png";
+import kangarooIcon from "@/public/kango-small.webp";
 import Button from "./ui/Button";
 
 const items = [
@@ -65,10 +66,7 @@ export default function OurDifferentials() {
         <div>
           <div className="flex items-center justify-between md:justify-start gap-4 mb-6 flex-wrap">
             <motion.h2
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
+              {...reveal()}
               className="text-3xl md:text-4xl font-poppins text-light font-semibold leading-snug"
             >
               Por que <span className="text-primary">escolher</span> a{" "}
@@ -76,27 +74,15 @@ export default function OurDifferentials() {
               <span className="text-primary font-poppins leading-tight">GO</span>?
             </motion.h2>
 
-            <motion.img
-              src={kangarooIcon.src}
+            <img
+              src={kangarooIcon.src} loading="lazy"
               alt="Ícone do canguru Kango"
-              initial={{ scale: 0.8, opacity: 0 }}
-              whileInView={{ scale: [1, 1.15, 1], opacity: 1 }}
-              transition={{
-                duration: 1.5,
-                ease: "easeInOut",
-                repeat: Infinity,
-                repeatType: "mirror",
-              }}
-              viewport={{ once: false }}
               className="w-10 h-10 object-contain"
             />
           </div>
 
           <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1, duration: 0.6 }}
-            viewport={{ once: true }}
+            {...reveal()}
             className="text-light/70 mb-10 text-base leading-relaxed font-satoshi"
           >
             Utilizamos as mesmas tecnologias adotadas por empresas como <strong>Netflix,
@@ -109,11 +95,8 @@ export default function OurDifferentials() {
               <motion.li
                 key={index}
                 onClick={() => setSelected(index)}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.05, duration: 0.6 }}
-                viewport={{ once: true }}
-                className={`flex items-start gap-4 p-4 rounded-xl cursor-pointer transition-all ${selected === index
+                {...reveal(index)}
+                className={`flex items-start gap-4 p-4 rounded-xl cursor-pointer transition-[color,background-color,border-color,box-shadow,scale] ${selected === index
                     ? "bg-muted/10 border-l-4 border-primary"
                     : "hover:bg-muted/5"
                   }`}
@@ -134,20 +117,16 @@ export default function OurDifferentials() {
 
         {/* Right: Imagem com glow e botão */}
         <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
+          {...reveal()}
           className="relative flex flex-col items-center gap-6 max-w-md mx-auto"
         >
           {/* Glow ao redor da imagem */}
           <div className="absolute -top-10 -left-10 w-[320px] h-[320px] bg-primary rounded-full blur-[100px] opacity-30 z-0" />
 
-          <motion.img
-            src={layoutHero.src}
+          <img
+            src={layoutHero.src} loading="lazy" width={layoutHero.width} height={layoutHero.height}
             alt="Ilustração representativa do nosso diferencial"
-            className="relative z-10 rounded-xl shadow-xl w-full max-w-md border border-border will-change-transform transition-transform duration-300 hover:scale-105"
-            whileHover={{ scale: 1.05 }}
+            className="relative z-10 rounded-xl shadow-xl w-full max-w-md border border-border motion-safe:transition-transform motion-safe:hover:scale-105"
           />
 
           <Button

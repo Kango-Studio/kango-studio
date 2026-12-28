@@ -1,5 +1,6 @@
 "use client";
 
+import { reveal } from "@/app/lib/motion";
 import { whatsappUrl } from "@/app/lib/whatsapp";
 import { motion } from "framer-motion";
 import {
@@ -58,10 +59,7 @@ export default function TeamSection() {
     <section className="w-full py-20 px-4">
       <div className="max-w-7xl w-full mx-auto text-center">
         <motion.h2
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          {...reveal()}
           className="text-3xl md:text-4xl font-semibold font-poppins text-light mb-12"
         >
           Por trás da <span className="font-satoshi leading-tight">KAN</span><span className="text-primary font-poppins leading-tight">GO</span>
@@ -71,14 +69,14 @@ export default function TeamSection() {
           {team.map((member, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1, duration: 0.6 }}
-              viewport={{ once: true }}
-              className="bg-surface border border-white/10 hover:border-primary hover:border hover:scale-[1.02] rounded-xl hover:shadow-2xl p-6 w-[400px] flex flex-col items-center text-center group transition-all duration-300"
+              {...reveal(index)}
+              className="bg-surface border border-white/10 hover:border-primary hover:border hover:scale-[1.02] rounded-xl hover:shadow-2xl p-6 w-[400px] flex flex-col items-center text-center group transition-[color,background-color,border-color,box-shadow,scale] duration-300"
             >
               <img
                 src={member.image}
+                loading="lazy"
+                width={128}
+                height={128}
                 alt={member.name}
                 className="w-32 h-32 object-cover rounded-full border-2 border-primary shadow-md mb-4"
               />

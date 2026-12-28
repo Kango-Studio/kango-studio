@@ -1,4 +1,5 @@
 "use client";
+import { reveal } from "@/app/lib/motion";
 import { whatsappUrl } from "@/app/lib/whatsapp";
 import WhatsAppLink from "../ui/WhatsAppLink";
 import { motion } from "framer-motion";
@@ -51,10 +52,7 @@ export default function ServicesPricing() {
     <section className="py-24">
       <div className="container mx-auto px-4 md:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          {...reveal()}
           className="text-center mb-16"
         >
           <span className="inline-block font-poppins py-1.5 px-4 bg-[#F56A84]/10 text-[#F56A84] rounded-full text-sm font-medium mb-6">
@@ -72,10 +70,7 @@ export default function ServicesPricing() {
           {plans.map((plan, index) => (
             <motion.div
               key={plan.name}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
+              {...reveal(index)}
               className={`relative ${plan.highlight ? "-mt-8 mb-8" : ""}`}
             >
               {plan.highlight && (

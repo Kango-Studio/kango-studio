@@ -1,6 +1,4 @@
-"use client";
 import { whatsappUrl } from "@/app/lib/whatsapp";
-import { motion } from "framer-motion";
 
 export default function ContactHero() {
   return (
@@ -8,40 +6,22 @@ export default function ContactHero() {
 
       <div className="container mx-auto px-4 md:px-8 relative z-20">
         <div className="max-w-4xl mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-          >
+          <div>
             <span className="inline-block font-poppins py-1.5 px-4 bg-[#F56A84]/10 text-[#F56A84] rounded-full text-sm font-medium mb-6">
               FALE CONOSCO
             </span>
-          </motion.div>
+          </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-3xl font-poppins md:text-4xl lg:text-5xl font-bold mb-6"
-          >
+          <h1 className="text-3xl font-poppins md:text-4xl lg:text-5xl font-bold mb-6">
             Vamos conversar sobre seu <span className="text-[#F56A84]">projeto</span>?
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-lg md:text-xl font-satoshi text-[#d6d3e3] mb-10"
-          >
+          <p className="text-lg md:text-xl font-satoshi text-[#d6d3e3] mb-10">
             Seja por WhatsApp ou e-mail, estamos prontos para ouvir suas
             ideias e ajudar sua marca a crescer.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-          >
+          <div>
             <a
               href={whatsappUrl()}
               target="_blank"
@@ -53,7 +33,7 @@ export default function ContactHero() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
               </svg>
             </a>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

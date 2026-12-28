@@ -1,4 +1,5 @@
 "use client";
+import { reveal } from "@/app/lib/motion";
 import { motion } from "framer-motion";
 
 const processSteps = [
@@ -34,10 +35,7 @@ export default function ServiceProcess() {
     <section className="py-24">
       <div className="container mx-auto px-4 md:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          {...reveal()}
           className="text-center mb-16"
         >
           <span className="inline-block py-1.5 px-4 bg-[#F56A84]/10 text-[#F56A84] rounded-full text-sm font-medium mb-6">
@@ -57,10 +55,7 @@ export default function ServiceProcess() {
           {processSteps.map((step, index) => (
             <motion.div
               key={step.number}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
+              {...reveal()}
               className={`relative flex items-center mb-12 last:mb-0 ${index % 2 === 0 ? "md:justify-end" : ""
                 }`}
             >
@@ -76,7 +71,7 @@ export default function ServiceProcess() {
               </div>
 
               <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-[#F56A84] rounded-full hidden md:block">
-                <div className="absolute inset-0 bg-[#F56A84]/20 rounded-full animate-ping"></div>
+                <div className="absolute inset-0 bg-[#F56A84]/20 rounded-full motion-safe:animate-ping"></div>
               </div>
             </motion.div>
           ))}

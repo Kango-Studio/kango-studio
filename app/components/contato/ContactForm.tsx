@@ -1,4 +1,5 @@
 "use client";
+import { reveal } from "@/app/lib/motion";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { useForm } from "react-hook-form";
@@ -52,10 +53,7 @@ export default function ContactForm() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
+      {...reveal()}
       className="bg-surface ring-1 ring-white/10 rounded-xl p-8"
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">

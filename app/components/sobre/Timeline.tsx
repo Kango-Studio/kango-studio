@@ -1,4 +1,5 @@
 "use client";
+import { reveal } from "@/app/lib/motion";
 import { motion } from "framer-motion";
 
 const timelineEvents = [
@@ -29,10 +30,7 @@ export default function Timeline() {
     <section className="py-24">
       <div className="w-full px-4 md:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          {...reveal()}
           className="text-center mb-16"
         >
           <span className="inline-block font-poppins py-1.5 px-4 bg-[#F56A84]/10 text-[#F56A84] rounded-full text-sm font-medium mb-6">
@@ -53,10 +51,7 @@ export default function Timeline() {
             {timelineEvents.map((event, index) => (
               <motion.div
                 key={event.year}
-                initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.6 }}
-                viewport={{ once: true }}
+                {...reveal()}
                 className={`relative flex items-center ${index % 2 === 0 ? "justify-end" : ""
                   }`}
               >

@@ -1,4 +1,6 @@
 "use client";
+import { reveal } from "@/app/lib/motion";
+import Link from "next/link";
 import { whatsappUrl } from "@/app/lib/whatsapp";
 import { motion } from "framer-motion";
 
@@ -10,10 +12,7 @@ export default function ServicesCTA() {
         <div className="max-w-4xl mx-auto bg-surface ring-1 ring-white/10 rounded-2xl p-8 md:p-12 shadow-xl">
           <div className="text-center">
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              viewport={{ once: true }}
+              {...reveal()}
             >
               <span className="inline-block font-poppins py-1.5 px-4 bg-[#F56A84]/10 text-[#F56A84] rounded-full text-sm font-medium mb-6">
                 VAMOS COLABORAR
@@ -28,10 +27,7 @@ export default function ServicesCTA() {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              viewport={{ once: true }}
+              {...reveal()}
               className="flex flex-col sm:flex-row justify-center gap-4"
             >
               <a
@@ -45,7 +41,7 @@ export default function ServicesCTA() {
                 </svg>
               </a>
 
-              <a
+              <Link
                 href="/projetos"
                 className="py-4 font-satoshi px-8 bg-transparent border border-[#F56A84] text-[#F56A84] hover:bg-[#F56A84]/10 rounded-lg font-medium transition-colors duration-300 flex items-center justify-center"
               >
@@ -53,15 +49,12 @@ export default function ServicesCTA() {
                 <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
-              </a>
+              </Link>
             </motion.div>
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            viewport={{ once: true }}
+            {...reveal()}
             className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6"
           >
             <div className="text-center p-6 rounded-xl bg-background/50">

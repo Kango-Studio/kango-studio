@@ -1,3 +1,4 @@
+import Reveal from "@/app/components/ui/Reveal";
 import Link from "next/link";
 import { PanelsTopLeft, Workflow, Smartphone, ShoppingBag, ArrowUpRight } from "lucide-react";
 import { services } from "@/app/lib/services";
@@ -15,20 +16,22 @@ export default function ServicesSection() {
         {services.map(({ title, project, description }, index) => {
           const Icon = icons[index];
           return (
-            <article key={title} className="flex flex-col rounded-xl border border-white/10 bg-surface p-6 transition hover:border-primary">
-              <Icon size={30} className="mb-5 text-primary" aria-hidden="true" />
-              <h3 className="mb-2 font-poppins text-lg font-semibold">{title}</h3>
-              <p className="mb-6 grow font-satoshi leading-relaxed text-[#d6d3e3]">{description}</p>
-              <a
-                href={whatsappUrl(project)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Pedir orçamento para ${project} pelo WhatsApp`}
-                className="inline-flex items-center gap-1 font-satoshi font-bold text-primary hover:underline"
-              >
-                Pedir orçamento <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
-            </article>
+            <Reveal key={title} index={index}>
+              <article className="flex h-full flex-col rounded-xl border border-white/10 bg-surface p-6 transition hover:border-primary">
+                <Icon size={30} className="mb-5 text-primary" aria-hidden="true" />
+                <h3 className="mb-2 font-poppins text-lg font-semibold">{title}</h3>
+                <p className="mb-6 grow font-satoshi leading-relaxed text-[#d6d3e3]">{description}</p>
+                <a
+                  href={whatsappUrl(project)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Pedir orçamento para ${project} pelo WhatsApp`}
+                  className="inline-flex items-center gap-1 font-satoshi font-bold text-primary hover:underline"
+                >
+                  Pedir orçamento <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </article>
+            </Reveal>
           );
         })}
       </div>

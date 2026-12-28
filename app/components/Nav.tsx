@@ -1,14 +1,43 @@
 "use client";
 
+import { navItems, isActiveRoute } from "@/app/lib/navigation";
 import { whatsappUrl } from "@/app/lib/whatsapp";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { FaInstagram, FaWhatsapp } from "react-icons/fa6";
 
+function MenuLinks({ onSelect }: { onSelect?: () => void }) {
+  const pathname = usePathname();
+
+  return navItems.map(({ href, label }) => {
+    const active = isActiveRoute(pathname, href);
+    return (
+      <li key={href}>
+        <Link
+          href={href}
+          aria-current={active ? "page" : undefined}
+          onClick={onSelect}
+          className={`relative block w-fit py-1 md:py-2 transition-colors hover:text-primary ${active ? "text-primary" : ""}`}
+        >
+          {label}
+          {active && (
+            <motion.span
+              aria-hidden="true"
+              layoutId={onSelect ? "mobile-active-route" : "desktop-active-route"}
+              className="absolute inset-x-0 bottom-0 h-0.5 rounded-full bg-primary"
+              transition={{ duration: 0.22, ease: "easeOut" }}
+            />
+          )}
+        </Link>
+      </li>
+    );
+  });
+}
+
 export default function Nav() {
   const [isOpen, setIsOpen] = useState(false);
-  const navItems = ["Home", "Sobre", "Servicos", "Projetos", "Contato"];
 
   return (
     <nav className="fixed top-0 left-0 w-full z-50 backdrop-blur text-light">
@@ -21,18 +50,7 @@ export default function Nav() {
 
         {/* Menu Desktop */}
         <ul className="hidden md:flex gap-8 text-sm font-poppins uppercase -tracking-tighter">
-          {navItems.map((item) => (
-            <li key={item}>
-              <motion.a
-                whileHover={{ scale: 1.05 }}
-                transition={{ type: "spring", stiffness: 300 }}
-                href={item.toLowerCase() === "home" ? "/" : `/${item.toLowerCase()}`}
-                className="transition-all hover:text-primary"
-              >
-                {item === "Servicos" ? "Serviços" : item}
-              </motion.a>
-            </li>
-          ))}
+          <MenuLinks />
         </ul>
 
         {/* Botão Desktop */}
@@ -47,6 +65,7 @@ export default function Nav() {
         <button
           className="md:hidden text-light text-2xl"
           onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
           aria-label="Abrir menu"
         >
           ☰
@@ -60,8 +79,8 @@ export default function Nav() {
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ type: "tween", duration: 0.3 }}
-            className="fixed top-0 right-0 h-screen w-3/4 bg-background text-light z-50 p-6 md:hidden shadow-lg"
+            transition={{ duration: 0.24, ease: [0.32, 0.72, 0, 1] }}
+            className="fixed top-0 right-0 h-dvh w-3/4 bg-background text-light z-50 p-6 md:hidden shadow-lg"
           >
             <div className="flex justify-between items-center mb-8">
               <span className="text-xl font-bold">Menu</span>
@@ -75,18 +94,8 @@ export default function Nav() {
             </div>
 
             {/* Menu links */}
-            <ul className="flex flex-col gap-6 text-lg font-poppins mb-16">
-              {navItems.map((item) => (
-                <li key={item}>
-                  <Link
-                    href={item.toLowerCase() === "home" ? "/" : `/${item.toLowerCase()}`}
-                    onClick={() => setIsOpen(false)}
-                    className="hover:text-primary transition"
-                  >
-                    {item === "Servicos" ? "Serviços" : item}
-                  </Link>
-                </li>
-              ))}
+            <ul className="flex flex-col gap-4 text-lg font-poppins mb-16">
+              <MenuLinks onSelect={() => setIsOpen(false)} />
               <li>
                 <Link
                   href={whatsappUrl()}

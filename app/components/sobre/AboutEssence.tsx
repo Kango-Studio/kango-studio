@@ -1,4 +1,5 @@
 "use client";
+import { reveal } from "@/app/lib/motion";
 import { motion } from "framer-motion";
 import { FaBullseye, FaEye, FaGem, FaRocket } from "react-icons/fa";
 
@@ -35,10 +36,7 @@ export default function AboutEssence() {
     <section id="essencia" className="py-24">
       <div className="w-full px-4 md:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          {...reveal()}
           className="text-center mb-16"
         >
           <span className="inline-block font-poppins py-1.5 px-4 bg-[#F56A84]/10 text-[#F56A84] rounded-full text-sm font-medium mb-6">
@@ -56,16 +54,7 @@ export default function AboutEssence() {
           {essenceItems.map((item, index) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              whileHover={{ scale: 1.03 }}
-              transition={{
-                type: "spring",
-                stiffness: 100,
-                damping: 18,
-                delay: index * 0.1
-              }}
-              viewport={{ once: true, amount: 0.5 }}
+              {...reveal(index)}
               className="bg-surface ring-1 ring-white/10 rounded-xl p-6 text-center cursor-default"
             >
               <div className="w-16 h-16 bg-[#F56A84]/10 rounded-full flex items-center justify-center mx-auto mb-6">

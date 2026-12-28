@@ -1,7 +1,8 @@
-@import "tailwindcss";
+@import "tailwindcss" source("./");
 
 @font-face {
   font-family: 'Satoshi';
+  font-display: swap;
   src: url('/fonts/Satoshi-Regular.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
@@ -9,6 +10,7 @@
 
 @font-face {
   font-family: 'Satoshi';
+  font-display: swap;
   src: url('/fonts/Satoshi-Medium.woff2') format('woff2');
   font-weight: 500;
   font-style: normal;
@@ -16,6 +18,7 @@
 
 @font-face {
   font-family: 'Satoshi';
+  font-display: swap;
   src: url('/fonts/Satoshi-Light.woff2') format('woff2');
   font-weight: 300;
   font-style: normal;
@@ -23,6 +26,7 @@
 
 @font-face {
   font-family: 'Satoshi';
+  font-display: swap;
   src: url('/fonts/Satoshi-Bold.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
@@ -43,12 +47,12 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
 }
 
 html,
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* O fundo permanece contínuo entre as seções, inclusive no celular. */
@@ -83,4 +87,10 @@ body::before {
 
 .orbit-hero-inner::before {
   --orbit-width: max(120%, 102rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(:target) {
+    scroll-behavior: smooth;
+  }
 }

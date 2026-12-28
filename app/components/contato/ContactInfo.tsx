@@ -1,11 +1,13 @@
 "use client";
+import { reveal } from "@/app/lib/motion";
 import { whatsappUrl } from "@/app/lib/whatsapp";
 import { motion } from "framer-motion";
-import { MessageCircle, Mail, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa6";
 
 const contactInfo = [
   {
-    icon: <MessageCircle className="w-6 h-6" />,
+    icon: <FaWhatsapp className="w-6 h-6" aria-hidden="true" />,
     title: "WhatsApp",
     description: "(51) 99938-1964",
     action: "Abrir conversa",
@@ -61,10 +63,7 @@ export default function ContactInfo() {
   return (
     <div className="space-y-12">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
+        {...reveal()}
         className="bg-surface ring-1 ring-white/10 rounded-xl p-8"
       >
         <h2 className="text-2xl font-poppins font-bold mb-6">Informações de contato</h2>
@@ -72,10 +71,7 @@ export default function ContactInfo() {
           {contactInfo.map((info, index) => (
             <motion.div
               key={info.title}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.5, delay: index * 0.1 }}
-              viewport={{ once: true }}
+              {...reveal(index)}
               className="flex items-start space-x-4"
             >
               <div className="w-12 h-12 bg-[#F56A84]/10 rounded-full flex items-center justify-center flex-shrink-0">
@@ -102,10 +98,7 @@ export default function ContactInfo() {
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        viewport={{ once: true }}
+        {...reveal()}
         className="bg-surface ring-1 ring-white/10 rounded-xl p-8"
       >
         <h2 className="text-2xl font-bold font-poppins mb-6">Redes sociais</h2>
@@ -116,10 +109,7 @@ export default function ContactInfo() {
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, scale: 0.8 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.3, delay: index * 0.1 }}
-              viewport={{ once: true }}
+              {...reveal(index)}
               className="w-12 h-12 bg-background rounded-full flex items-center justify-center text-[#888888] hover:text-[#F56A84] transition-colors duration-300"
             >
               {social.icon}

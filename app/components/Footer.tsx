@@ -1,18 +1,22 @@
 "use client";
 
+import { reveal } from "@/app/lib/motion";
 import { whatsappUrl } from "@/app/lib/whatsapp";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { navItems, isActiveRoute } from "@/app/lib/navigation";
 import { motion } from "framer-motion";
 import { FaGithub, FaInstagram, FaLinkedin, FaWhatsapp } from "react-icons/fa6";
 
+const footerItems = [...navItems, { href: "/privacidade", label: "Privacidade" }];
+
 export default function Footer() {
+  const pathname = usePathname();
+
   return (
     <footer className="relative border-t border-white/10 bg-background/40 text-light">
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        viewport={{ once: true }}
+        {...reveal()}
         className="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 md:grid-cols-3 gap-12"
       >
         {/* Logo e descrição */}
@@ -31,27 +35,21 @@ export default function Footer() {
           <span className="text-light font-semibold mb-2 uppercase tracking-wide">
             Navegação
           </span>
-          {["/", "/sobre", "/servicos", "/projetos", "/contato", "/privacidade"].map((link, i) => (
-            <motion.div
-              key={link}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 }}
-              viewport={{ once: true }}
+          {footerItems.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={isActiveRoute(pathname, href) ? "page" : undefined}
+              className="w-fit font-satoshi font-medium transition-colors hover:text-primary aria-[current=page]:text-primary aria-[current=page]:underline underline-offset-4"
             >
-              <Link href={link} className="hover:text-primary transition capitalize font-satoshi font-medium">
-                {link === "/" ? "Home" : link.replace("/", "")}
-              </Link>
-            </motion.div>
+              {label}
+            </Link>
           ))}
         </div>
 
         {/* Redes sociais */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          viewport={{ once: true }}
+          {...reveal()}
           className="flex flex-col gap-4"
         >
           <span className="text-light font-semibold mb-2 font-poppins uppercase tracking-wide">
@@ -97,10 +95,7 @@ export default function Footer() {
 
       {/* Créditos finais */}
       <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        transition={{ delay: 0.3, duration: 0.8 }}
-        viewport={{ once: true }}
+        {...reveal()}
         className="border-t border-white/10 py-6 text-center font-satoshi font-medium text-sm text-text-gray"
       >
         © {new Date().getFullYear()} KANGO Studio. Feito com ♥ em React, por devs de verdade.

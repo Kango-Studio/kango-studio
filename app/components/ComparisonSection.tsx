@@ -1,12 +1,13 @@
 "use client";
 
+import { reveal } from "@/app/lib/motion";
 import { whatsappUrl } from "@/app/lib/whatsapp";
 import { motion } from "framer-motion";
 import {
   FaCheckCircle,
   FaTimesCircle,
 } from "react-icons/fa";
-import kangarooIcon from "@/public/kango-icon.png";
+import kangarooIcon from "@/public/kango-small.webp";
 import Button from "./ui/Button";
 
 export default function ComparisonSection() {
@@ -30,10 +31,7 @@ export default function ComparisonSection() {
     <section className="w-full py-20 px-4">
       <div className="max-w-7xl mx-auto text-center mb-12">
         <motion.h2
-          initial={{ opacity: 0, y: 10 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          {...reveal()}
           className="text-3xl md:text-4xl font-semibold font-poppins text-light"
         >
           Veja a diferença de um site{" "}
@@ -44,12 +42,9 @@ export default function ComparisonSection() {
       <div className="flex flex-col md:flex-row justify-center items-stretch gap-8 max-w-5xl mx-auto">
         {/* Card sem assinatura */}
         <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          {...reveal()}
           whileHover={{ scale: 1.05 }}
-          className="w-full md:w-1/2 bg-surface border border-white/10 rounded-xl p-6 shadow-2xl hover:shadow-red-500/30 transition-all duration-300"
+          className="w-full md:w-1/2 bg-surface border border-white/10 rounded-xl p-6 shadow-2xl hover:shadow-red-500/30 transition-[color,background-color,border-color,box-shadow,scale] duration-300"
         >
           <h3 className="text-xl font-semibold text-zinc-300 mb-4 font-satoshi text-center">
             Site sem assinatura KANGO
@@ -66,12 +61,9 @@ export default function ComparisonSection() {
 
         {/* Card com assinatura */}
         <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          {...reveal()}
           whileHover={{ scale: 1.05 }}
-          className="w-full md:w-1/2 bg-surface border border-primary rounded-xl p-6 shadow-2xl hover:shadow-primary/30 transition-all duration-300 relative overflow-hidden"
+          className="w-full md:w-1/2 bg-surface border border-primary rounded-xl p-6 shadow-2xl hover:shadow-primary/30 transition-[color,background-color,border-color,box-shadow,scale] duration-300 relative overflow-hidden"
         >
           {/* Badge “Assinado KANGO” */}
           <div className="absolute bottom-2 right-1 font-poppins bg-primary text-white text-xs px-3 py-1 rounded-full flex items-center gap-1 shadow-md">

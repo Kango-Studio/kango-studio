@@ -1,6 +1,7 @@
 "use client";
+import { reveal } from "@/app/lib/motion";
 import { useState, useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import WhatsAppLink from "./ui/WhatsAppLink";
 import Image from "next/image";
 import { StaticImageData } from "next/image";
@@ -71,60 +72,23 @@ const testimonials: Testimonial[] = [
 
 export default function TestimonialSlider() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const [isAnimating, setIsAnimating] = useState(false);
-  const intervalRef = useRef<NodeJS.Timeout | null>(null);
-
-  const nextSlide = () => {
-    if (isAnimating) return;
-    setIsAnimating(true);
-    setCurrentSlide((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
-    setTimeout(() => setIsAnimating(false), 500);
-  };
-
-  const prevSlide = () => {
-    if (isAnimating) return;
-    setIsAnimating(true);
-    setCurrentSlide((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
-    setTimeout(() => setIsAnimating(false), 500);
-  };
+  const slider = useRef<HTMLDivElement>(null);
+  const inView = useInView(slider);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
-    intervalRef.current = setInterval(() => {
-      nextSlide();
+    if (!inView || reduceMotion) return;
+    const timer = window.setTimeout(() => {
+      setCurrentSlide((slide) => (slide + 1) % testimonials.length);
     }, 8000);
-
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
-    };
-  }, [currentSlide, isAnimating]);
-
-  const resetInterval = () => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
-      intervalRef.current = setInterval(() => {
-        nextSlide();
-      }, 8000);
-    }
-  };
-
-  const handleDotClick = (index: number) => {
-    if (isAnimating || index === currentSlide) return;
-    setIsAnimating(true);
-    setCurrentSlide(index);
-    setTimeout(() => setIsAnimating(false), 500);
-    resetInterval();
-  };
+    return () => window.clearTimeout(timer);
+  }, [currentSlide, inView, reduceMotion]);
 
   return (
     <section className="py-24">
       <div className="w-full px-4 md:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
+          {...reveal()}
           className="text-center mb-16"
         >
           <span className="inline-block font-poppins py-1.5 px-4 bg-[#F56A84]/10 text-[#F56A84] rounded-full text-sm font-medium mb-6">
@@ -136,19 +100,16 @@ export default function TestimonialSlider() {
           </p>
         </motion.div>
 
-        <div className="relative max-w-4xl mx-auto">
-          <div className="overflow-hidden rounded-2xl bg-surface ring-1 ring-white/10 p-6 md:p-10">
+        <div ref={slider} className="relative max-w-4xl mx-auto">
+          <div className="grid overflow-hidden rounded-2xl bg-surface ring-1 ring-white/10 p-6 md:p-10">
             {testimonials.map((testimonial, index) => (
               <motion.div
                 key={testimonial.id}
-                initial={{ opacity: 0, x: 100 }}
-                animate={{
-                  opacity: currentSlide === index ? 1 : 0,
-                  x: currentSlide === index ? 0 : 100,
-                  position: currentSlide === index ? "relative" : "absolute"
-                }}
-                transition={{ duration: 0.5 }}
-                className={`${currentSlide === index ? "block" : "hidden"}`}
+                initial={false}
+                aria-hidden={currentSlide !== index}
+                animate={{ opacity: currentSlide === index ? 1 : 0 }}
+                transition={{ duration: reduceMotion ? 0 : 0.22 }}
+                className={`col-start-1 row-start-1 self-center ${currentSlide !== index ? "pointer-events-none select-none" : ""}`}
               >
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
                   <div className="md:col-span-4 flex flex-col items-center md:items-start">
@@ -193,22 +154,19 @@ export default function TestimonialSlider() {
             {testimonials.map((_, index) => (
               <button
                 key={index}
-                onClick={() => handleDotClick(index)}
+                onClick={() => setCurrentSlide(index)}
                 className={`w-3 cursor-pointer h-3 rounded-full transition-all duration-300 ${currentSlide === index ? "bg-[#F56A84] w-6" : "bg-[#2A2633]"
                   }`}
-                aria-label={`Go to slide ${index + 1}`}
+                aria-label={`Ir para o depoimento ${index + 1}`}
               />
             ))}
           </div>
 
           <div className="absolute top-1/2 -translate-y-1/2 -left-4 md:-left-6">
             <button
-              onClick={() => {
-                prevSlide();
-                resetInterval();
-              }}
+              onClick={() => setCurrentSlide((slide) => (slide + testimonials.length - 1) % testimonials.length)}
               className="w-10 cursor-pointer h-10 flex items-center justify-center rounded-full bg-[#2A2633] text-white hover:bg-[#F56A84] transition-colors duration-300"
-              aria-label="Previous testimonial"
+              aria-label="Depoimento anterior"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 19l-7-7 7-7"></path>
@@ -218,12 +176,9 @@ export default function TestimonialSlider() {
 
           <div className="absolute top-1/2 -translate-y-1/2 -right-4 md:-right-6">
             <button
-              onClick={() => {
-                nextSlide();
-                resetInterval();
-              }}
+              onClick={() => setCurrentSlide((slide) => (slide + 1) % testimonials.length)}
               className="w-10 cursor-pointer h-10 flex items-center justify-center rounded-full bg-[#2A2633] text-white hover:bg-[#F56A84] transition-colors duration-300"
-              aria-label="Next testimonial"
+              aria-label="Próximo depoimento"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>

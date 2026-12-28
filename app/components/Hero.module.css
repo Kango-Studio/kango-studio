@@ -3,14 +3,3 @@
   background: linear-gradient(105deg, #ff819b 10%, #ffadc7 55%, #c9acff);
   background-clip: text;
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .content {
-    animation: enter 0.6s ease-out;
-  }
-
-  @keyframes enter {
-    from { transform: translateY(14px); }
-    to { transform: translateY(0); }
-  }
-}

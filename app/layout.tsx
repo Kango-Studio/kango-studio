@@ -2,6 +2,7 @@ import { siteUrl } from "./lib/seo";
 import type { Metadata } from "next";
 import { Poppins } from "next/font/google";
 import "./globals.css";
+import MotionProvider from "./components/ui/MotionProvider";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 
@@ -26,9 +27,11 @@ export default function RootLayout({
       <body
         className={`${poppins.variable} bg-background text-text-light antialiased`}
       >
-        <Nav />
-        <main>{children}</main>
-        <Footer />
+        <MotionProvider>
+          <Nav />
+          <main>{children}</main>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );

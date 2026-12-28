@@ -4,7 +4,7 @@ import styles from "./Hero.module.css";
 export default function Hero() {
   return (
     <section className="orbit-hero relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pt-24 pb-16 text-center font-satoshi">
-      <div className={styles.content}>
+      <div>
         <p className="mb-5 text-[11px] font-medium tracking-[.16em] text-[#ffc1d2] uppercase sm:text-sm">
           Desenvolvimento de software
         </p>
