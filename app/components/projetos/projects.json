@@ -255,5 +255,105 @@
         "height": 926
       }
     ]
+  },
+  {
+    "slug": "maximus-training",
+    "title": "Maximus Training",
+    "category": "Landing page",
+    "gallery": [
+      {
+        "src": "/projects/maximus-training/cover.jpg",
+        "alt": "Hero da landing page Maximus Training",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/maximus-training/metodologia.jpg",
+        "alt": "Seção de princípios científicos do treinamento",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/maximus-training/avaliacao.jpg",
+        "alt": "Formulário de avaliação gratuita e próximos passos",
+        "width": 1348,
+        "height": 926
+      }
+    ]
+  },
+  {
+    "slug": "harduston",
+    "title": "Harduston",
+    "category": "Site",
+    "gallery": [
+      {
+        "src": "/projects/harduston/cover.jpg",
+        "alt": "Página inicial com pesquisa de empreendimentos",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/harduston/empreendimentos.jpg",
+        "alt": "Catálogo imobiliário e filtros de disponibilidade",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/harduston/allure.jpg",
+        "alt": "Página individual do empreendimento Allure",
+        "width": 1348,
+        "height": 926
+      }
+    ]
+  },
+  {
+    "slug": "composul",
+    "title": "Composul",
+    "category": "Site",
+    "gallery": [
+      {
+        "src": "/projects/composul/cover.jpg",
+        "alt": "Página inicial em português",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/composul/servicos.jpg",
+        "alt": "Cards de serviços de coleta e compostagem",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/composul/hero-en.jpg",
+        "alt": "Página inicial em inglês",
+        "width": 1348,
+        "height": 926
+      }
+    ]
+  },
+  {
+    "slug": "forte-gps-lp",
+    "title": "ForteGPS — Landing Page",
+    "category": "Landing page",
+    "gallery": [
+      {
+        "src": "/projects/forte-gps-lp/cover.jpg",
+        "alt": "Hero da landing page de proteção veicular",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/forte-gps-lp/planos-motos.jpg",
+        "alt": "Seletor e comparação de planos para motos",
+        "width": 1348,
+        "height": 926
+      },
+      {
+        "src": "/projects/forte-gps-lp/planos-carros.jpg",
+        "alt": "Aba de planos para carros",
+        "width": 1348,
+        "height": 926
+      }
+    ]
   }
 ]

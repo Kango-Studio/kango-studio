@@ -1,0 +1,179 @@
+[
+  {
+    "slug": "maximus-training",
+    "title": "Maximus Training",
+    "category": "landing-page",
+    "industry": "Treinamento físico e consultoria fitness",
+    "shortDescription": "Landing page de posicionamento e captação para uma consultoria de treinamento personalizado, com foco na metodologia científica e no agendamento de avaliação gratuita.",
+    "features": [
+      "Apresentação da metodologia",
+      "Resultados e feedbacks de alunos",
+      "Formulário de avaliação com direcionamento ao WhatsApp",
+      "Perguntas frequentes"
+    ],
+    "theme": {
+      "background": "#101010",
+      "accent": "#FFBC00",
+      "foreground": "#FFFFFF"
+    },
+    "externalUrl": "https://www.maximustraining.com.br/",
+    "id": "maximus-training",
+    "coverImage": "/projects/maximus-training/cover.jpg",
+    "gallery": [
+      {
+        "src": "/projects/maximus-training/cover.jpg",
+        "alt": "Hero da landing page Maximus Training",
+        "width": 1348,
+        "height": 926,
+        "type": "desktop"
+      },
+      {
+        "src": "/projects/maximus-training/metodologia.jpg",
+        "alt": "Seção de princípios científicos do treinamento",
+        "width": 1348,
+        "height": 926,
+        "type": "desktop"
+      },
+      {
+        "src": "/projects/maximus-training/avaliacao.jpg",
+        "alt": "Formulário de avaliação gratuita e próximos passos",
+        "width": 1348,
+        "height": 926,
+        "type": "desktop"
+      }
+    ]
+  },
+  {
+    "slug": "harduston",
+    "title": "Harduston",
+    "category": "website",
+    "industry": "Construção e incorporação imobiliária",
+    "shortDescription": "Site institucional e vitrine de empreendimentos imobiliários de alto padrão, com navegação por localização, categoria e páginas de apresentação de cada projeto.",
+    "features": [
+      "Busca por localização e empreendimento",
+      "Catálogo com filtros de categoria",
+      "Páginas individuais de empreendimentos",
+      "Contato via WhatsApp"
+    ],
+    "theme": {
+      "background": "#F4F4F4",
+      "accent": "#66763A",
+      "foreground": "#222222"
+    },
+    "externalUrl": "https://harduston.com.br/",
+    "location": "Torres, RS, Brasil",
+    "id": "harduston",
+    "coverImage": "/projects/harduston/cover.jpg",
+    "gallery": [
+      {
+        "src": "/projects/harduston/cover.jpg",
+        "alt": "Página inicial com pesquisa de empreendimentos",
+        "width": 1348,
+        "height": 926,
+        "type": "desktop"
+      },
+      {
+        "src": "/projects/harduston/empreendimentos.jpg",
+        "alt": "Catálogo imobiliário e filtros de disponibilidade",
+        "width": 1348,
+        "height": 926,
+        "type": "desktop"
+      },
+      {
+        "src": "/projects/harduston/allure.jpg",
+        "alt": "Página individual do empreendimento Allure",
+        "width": 1348,
+        "height": 926,
+        "type": "desktop"
+      }
+    ]
+  },
+  {
+    "slug": "composul",
+    "title": "Composul",
+    "category": "website",
+    "industry": "Sustentabilidade e tratamento de resíduos",
+    "shortDescription": "Site institucional multilíngue que apresenta a atuação da empresa em coleta, compostagem e produção de fertilizantes, organizando informações técnicas e canais de contato.",
+    "features": [
+      "Navegação em português, inglês e espanhol",
+      "Apresentação de serviços e tecnologia",
+      "Seção de parceiros",
+      "Contato comercial via WhatsApp"
+    ],
+    "theme": {
+      "background": "#F4F4F4",
+      "accent": "#48793A",
+      "foreground": "#404448"
+    },
+    "externalUrl": "https://composul.com/",
+    "id": "composul",
+    "coverImage": "/projects/composul/cover.jpg",
+    "gallery": [
+      {
+        "src": "/projects/composul/cover.jpg",
+        "alt": "Página inicial em português",
+        "width": 1348,
+        "height": 926,
+        "type": "desktop"
+      },
+      {
+        "src": "/projects/composul/servicos.jpg",
+        "alt": "Cards de serviços de coleta e compostagem",
+        "width": 1348,
+        "height": 926,
+        "type": "desktop"
+      },
+      {
+        "src": "/projects/composul/hero-en.jpg",
+        "alt": "Página inicial em inglês",
+        "width": 1348,
+        "height": 926,
+        "type": "desktop"
+      }
+    ]
+  },
+  {
+    "slug": "forte-gps-lp",
+    "title": "ForteGPS — Landing Page",
+    "category": "landing-page",
+    "industry": "Rastreamento e proteção veicular",
+    "shortDescription": "Landing page comercial de rastreamento veicular, com apresentação de benefícios, comparação de planos para motos e carros e direcionamento para atendimento especializado.",
+    "features": [
+      "Seleção interativa entre motos e carros",
+      "Comparação visual de planos",
+      "Destaque de benefícios e diferenciais",
+      "CTAs por plano e atendimento via WhatsApp"
+    ],
+    "theme": {
+      "background": "#101114",
+      "accent": "#1BC75B",
+      "foreground": "#FFFFFF"
+    },
+    "externalUrl": "https://lp.fortegps.com.br/",
+    "id": "forte-gps-lp",
+    "coverImage": "/projects/forte-gps-lp/cover.jpg",
+    "gallery": [
+      {
+        "src": "/projects/forte-gps-lp/cover.jpg",
+        "alt": "Hero da landing page de proteção veicular",
+        "width": 1348,
+        "height": 926,
+        "type": "desktop"
+      },
+      {
+        "src": "/projects/forte-gps-lp/planos-motos.jpg",
+        "alt": "Seletor e comparação de planos para motos",
+        "width": 1348,
+        "height": 926,
+        "type": "desktop"
+      },
+      {
+        "src": "/projects/forte-gps-lp/planos-carros.jpg",
+        "alt": "Aba de planos para carros",
+        "width": 1348,
+        "height": 926,
+        "type": "desktop"
+      }
+    ]
+  }
+]
