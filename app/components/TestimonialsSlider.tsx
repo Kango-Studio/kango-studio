@@ -4,6 +4,8 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { StaticImageData } from "next/image";
 
+import otavio from "../images/otavioborgsm.png";
+import luiz from "../images/luizfsc.jpg";
 import imageLucasRibeiro from "../images/lucas-ribeiro.jpg"
 import imageLucasLima from "../images/lucas-sm-profile.jpeg"
 import imageLeonardoBorges from "../images/leonardo-borges-profile.jpg"
@@ -13,7 +15,7 @@ type Testimonial = {
   name: string;
   role: string;
   company: string;
-  image: string | StaticImageData;
+  image: StaticImageData;
   quote: string;
   projectName: string;
 };
@@ -24,7 +26,7 @@ const testimonials: Testimonial[] = [
     name: "Otávio Borges",
     role: "Desenvolvedor FullStack",
     company: "Bizzer - Clube de Negócios",
-    image: "https://github.com/otavioborgsm.png",
+    image: otavio,
     quote: "O Mateus e a Kango são incriveis, ótimo desenvolvedor com pensamentos e habilidades majestosas, realiza um ótimo trabalho em nossa plataforma.",
     projectName: "Bizzer"
   },
@@ -42,7 +44,7 @@ const testimonials: Testimonial[] = [
     name: "Luiz Felipe",
     role: "Sócio Investidor",
     company: "Bizzer - Clube de Negócios",
-    image: "https://github.com/luizfsc.png",
+    image: luiz,
     quote: "Nossa plataforma está linda, responsiva e rápida, com codigo de qualidade, graças a Kango e o desenvolvedor Mateus. Recomendo e indico de olhos fechados!",
     projectName: "Bizzer"
   },
@@ -151,7 +153,7 @@ export default function TestimonialSlider() {
                   <div className="md:col-span-4 flex flex-col items-center md:items-start">
                     <div className="relative w-24 h-24 rounded-full overflow-hidden mb-4 border-4 border-[#F56A84]/20">
                       <Image
-                        src={typeof testimonial.image === 'string' ? testimonial.image : testimonial.image}
+                        src={testimonial.image}
                         alt={testimonial.name}
                         fill
                         className="object-cover"

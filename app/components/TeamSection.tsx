@@ -8,6 +8,7 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 
+import mateus from "@/app/images/mateusp23.jpg";
 import tataimg from "@/app/images/tata-img.webp"
 
 type Member = {
@@ -27,7 +28,7 @@ const team: Member[] = [
   {
     name: "Mateus Paulart",
     role: "Desenvolvedor Full Stack",
-    image: "https://github.com/mateusp23.png",
+    image: mateus.src,
     description:
       "Especialista em desenvolvimento web com foco em performance, segurança e tecnologias modernas. Responsável pela arquitetura e codificação de todos os projetos da KANGO.",
     socials: {

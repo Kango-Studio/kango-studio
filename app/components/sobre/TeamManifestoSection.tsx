@@ -8,13 +8,14 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 
+import mateus from "@/app/images/mateusp23.jpg";
 import tataimg from "@/app/images/tata-img.webp";
 
 const team = [
   {
     name: "Mateus Paulart",
     role: "Desenvolvedor Full Stack",
-    image: "https://github.com/mateusp23.png",
+    image: mateus.src,
     description:
       "Desenvolvedor especializado em performance, segurança e tecnologias modernas. Constrói soluções robustas e eficientes para cada projeto.",
     socials: {

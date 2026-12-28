@@ -28,7 +28,7 @@ export default function Nav() {
                 href={item.toLowerCase() === "home" ? "/" : `/${item.toLowerCase()}`}
                 className="transition-all hover:text-primary"
               >
-                {item}
+                {item === "Servicos" ? "Serviços" : item}
               </motion.a>
             </li>
           ))}
@@ -36,7 +36,7 @@ export default function Nav() {
 
         {/* Botão Desktop */}
         <Link
-          href="https://wa.me/555199381964"
+          href="https://wa.me/5551999381964"
           className="hidden md:block bg-primary text-white px-4 py-2 rounded-xl text-sm font-poppins font-medium hover:brightness-110 transition"
         >
           Fale conosco
@@ -82,13 +82,13 @@ export default function Nav() {
                     onClick={() => setIsOpen(false)}
                     className="hover:text-primary transition"
                   >
-                    {item}
+                    {item === "Servicos" ? "Serviços" : item}
                   </Link>
                 </li>
               ))}
               <li>
                 <Link
-                  href="https://wa.me/555199381964"
+                  href="https://wa.me/5551999381964"
                   onClick={() => setIsOpen(false)}
                   className="block bg-primary text-white text-center px-4 py-2 rounded-xl font-medium"
                 >
@@ -100,7 +100,7 @@ export default function Nav() {
             {/* Rodapé com ícones sociais */}
             <div className="absolute bottom-6 left-6 flex gap-6">
               <Link
-                href="https://wa.me/555199381964"
+                href="https://wa.me/5551999381964"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"

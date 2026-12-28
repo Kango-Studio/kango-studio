@@ -1,0 +1,20 @@
+.hero {
+  background:
+    radial-gradient(ellipse 42% 53% at 0% 73%, #9d275952, transparent),
+    radial-gradient(ellipse 44% 50% at 100% 30%, #563baf63, transparent),
+    radial-gradient(ellipse at center, #211832, #09091a 72%);
+}
+
+.art {
+  position: absolute;
+  z-index: -1;
+  width: max(110%, 84rem);
+  max-width: none;
+  pointer-events: none;
+}
+
+.highlight {
+  color: transparent;
+  background: linear-gradient(105deg, #ff819b 10%, #ffadc7 55%, #c9acff);
+  background-clip: text;
+}
