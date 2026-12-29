@@ -1,7 +1,7 @@
 "use client";
 
 import { reveal } from "@/app/lib/motion";
-import { whatsappUrl } from "@/app/lib/whatsapp";
+import { partnershipUrl, whatsappUrl } from "@/app/lib/whatsapp";
 import Container from "./ui/Container";
 import NavigationLink from "./ui/NavigationLink";
 import Wordmark from "./ui/Wordmark";
@@ -28,9 +28,16 @@ export default function Footer() {
           <span className="text-light font-semibold mb-2 uppercase tracking-wide">
             Navegação
           </span>
-          {footerItems.map(item => (
-            <NavigationLink key={item.href} {...item} placement="footer" />
-          ))}
+          <nav aria-label="Rodapé" className="grid grid-flow-col grid-cols-2 grid-rows-4 gap-x-4 gap-y-2">
+            {footerItems.map(({ href, label }) => (
+              <NavigationLink
+                key={href}
+                href={href}
+                label={href === partnershipUrl ? "Parcerias" : label}
+                placement="footer"
+              />
+            ))}
+          </nav>
         </div>
 
         {/* Redes sociais */}
